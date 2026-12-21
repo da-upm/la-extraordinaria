@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leer la revista · La Extraordinaria</title>
+<meta name="description" content="Lee La Extraordinaria, la revista de estudiantes de la UPM, desde el móvil o el ordenador.">
+<link rel="icon" href="img/cafe-liso-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/cafe-liso-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/cafe-liso-180.png">
+<script>try{for(const a of JSON.parse(localStorage.getItem("ajustes")||"[]"))document.documentElement.classList.add(a)}catch{}</script>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2);font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2);font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-bold.woff2);font-weight:700;font-display:swap}
+:root{--azul:#2f4884;--noche:#1d2f5c;--crema:#f6eee1;--tinta:#111318;--sol:#fbc926;
+ --titular:Anton,Impact,sans-serif;--texto:Literata,Georgia,serif;--mano:Caveat,cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--noche);color:var(--tinta);font:1.0625rem/1.6 var(--texto)}
+h1,h2,p{margin:0}h1{font-weight:400}
+button,input{font:inherit;color:inherit}
+a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 9px var(--sol)}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.4rem 1.3rem;border:2px solid var(--tinta);border-radius:2rem;background:var(--azul);color:#fff;font:400 1.05rem var(--titular);text-decoration:none;cursor:pointer}
+.btn.claro{background:#fff;color:var(--tinta)}
+@media(hover:hover){.btn:hover{background:var(--noche);text-decoration:underline}.btn.claro:hover{background:var(--crema)}}
+.btn:active{transform:scale(.96)}
+
+/* Barra de arriba */
+.barra{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;border-bottom:2px solid #000;box-shadow:0 4px 14px #0004}
+.barra .w{width:min(1100px,100% - 1.4rem);margin-inline:auto;display:flex;align-items:center;gap:.6rem;padding-block:.55rem}
+.pildora{display:inline-flex;align-items:center;gap:.3rem;min-height:2.5rem;padding:.2rem .95rem;border:2px solid #fff;border-radius:2rem;color:#fff;font-family:var(--titular);font-size:1rem;text-decoration:none;white-space:nowrap;background:none;cursor:pointer}
+.pildora.llena{background:#fff;color:var(--azul)}
+@media(hover:hover){.pildora:hover{background:#fff;color:var(--azul)}.pildora.llena:hover{background:var(--sol);color:var(--tinta)}}
+.titulo{flex:1;font-family:var(--titular);font-size:1.05rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.titulo small{display:block;font:700 1.05rem/1 var(--mano);color:var(--sol)}
+.mandos{display:flex;align-items:center;gap:.35rem}
+.redondo{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:2px solid #fff;border-radius:50%;background:none;color:#fff;font:400 1.25rem/1 var(--titular);cursor:pointer}
+.redondo:disabled{opacity:.35;cursor:default}
+@media(hover:hover){.redondo:not(:disabled):hover{background:#fff;color:var(--azul)}}
+.pagina{display:flex;align-items:center;gap:.3rem;font-family:var(--titular);white-space:nowrap}
+.pagina input{width:3.1rem;height:2.5rem;border:2px solid #fff;border-radius:.6rem;background:#fff;color:var(--tinta);text-align:center;font-family:var(--titular);font-size:1.05rem}
+.zoom{display:flex;gap:.35rem}
+@media(max-width:760px){
+ .barra .w{flex-wrap:wrap;row-gap:.45rem}
+ .titulo{order:-1;flex-basis:100%;font-size:.95rem}
+ .titulo small{display:none}
+ .mandos{flex:1;justify-content:space-between}
+ .quita-movil{display:none}
+}
+
+/* Las páginas */
+#visor{overflow-x:auto;padding:1.6rem .7rem 4rem}
+#paginas{margin-inline:auto;display:flex;flex-direction:column;gap:1.4rem}
+.hoja{position:relative;background:#fff;box-shadow:0 10px 30px #0007;scroll-margin-top:calc(var(--alto,4rem) + 1rem)}
+.hoja canvas{display:block;width:100%;height:100%}
+.hoja .cargando{position:absolute;inset:0;display:grid;place-items:center;color:#8a8a8a;font:700 1.4rem var(--mano)}
+.enlace{position:absolute;display:block;border-radius:4px}
+.enlace.redondo{border-radius:50%}
+@media(hover:hover){.enlace:hover{background:#fbc92633;outline:3px solid var(--sol)}}
+.enlace:focus-visible{background:#fbc92633}
+
+/* Avisos dentro del visor */
+.mensaje{width:min(34rem,100%);margin:3rem auto;text-align:center;background:url(img/papel-roto.webp) center/100% 100%;padding:2.8rem 2.4rem 2.6rem}
+.mensaje img{width:160px;height:auto;margin:0 auto .6rem;display:block}
+.mensaje h2{font:400 clamp(2rem,6vw,2.8rem)/1.05 var(--titular);text-transform:uppercase;margin-bottom:.8rem;text-wrap:balance}
+.mensaje p{text-wrap:pretty}
+.mensaje .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.4rem}
+
+/* Aviso de salir */
+dialog{width:min(30rem,100% - 2rem);border:0;padding:0;background:transparent;overflow:visible}
+dialog::backdrop{background:#0c1530b3}
+dialog .mensaje{margin:0}
+.mano{font:700 1.5rem/1.2 var(--mano);color:var(--azul)}
+.destino{font-size:1.1rem;text-wrap:balance}
+.dominio{display:inline-block;margin-top:.5rem;padding:.1rem .7rem;border:2px dashed var(--azul);border-radius:.4rem;font-family:Atkinson,Verdana,sans-serif;font-weight:700;color:var(--azul);word-break:break-all}
+.nota{margin-top:1rem;font-size:.92rem}
+
+.grande{font-size:125%}
+.sencilla{--titular:Atkinson,Verdana,sans-serif;--texto:Atkinson,Verdana,sans-serif;--mano:Atkinson,Verdana,sans-serif}
+.contraste body{background:#000}.contraste .barra{background:#000}.contraste .mensaje{background:#fff;border:3px solid #000}.contraste .mano,.contraste .dominio{color:#000;border-color:#000}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="w">
+    <a class="pildora" href="index.html#ediciones">← <span class="quita-movil">La Extraordinaria</span><span class="solo-lector">Volver a La Extraordinaria</span></a>
+    <h1 class="titulo" id="titulo">La Extraordinaria</h1>
+    <div class="mandos" id="mandos" hidden>
+      <div class="pagina">
+        <button class="redondo" id="ant" aria-label="Página anterior">‹</button>
+        <label><span class="solo-lector">Página</span><input id="num" type="text" inputmode="numeric" value="1" aria-describedby="total"></label>
+        <span id="total">de –</span>
+        <button class="redondo" id="sig" aria-label="Página siguiente">›</button>
+      </div>
+      <div class="zoom">
+        <button class="redondo" id="menos" aria-label="Alejar">−</button>
+        <button class="redondo" id="mas" aria-label="Acercar">+</button>
+      </div>
+      <a class="pildora llena quita-movil" id="pdf" href="#" download>PDF</a>
+    </div>
+  </div>
+</header>
+
+<main id="visor" tabindex="-1">
+  <div id="paginas" aria-label="Páginas de la revista"></div>
+</main>
+<p class="solo-lector" aria-live="polite" id="vivo"></p>
+
+<dialog id="salir" aria-labelledby="salir-titulo" aria-describedby="salir-destino">
+  <div class="mensaje">
+    <img src="img/upi-diez.webp" alt="">
+    <p class="mano">Un momento…</p>
+    <h2 id="salir-titulo">Vas a salir de la página</h2>
+    <p class="destino" id="salir-destino"></p>
+    <div class="fila">
+      <a class="btn" id="salir-ir" href="#" target="_blank" rel="noopener">Ir</a>
+      <button class="btn claro" id="salir-no" autofocus>Seguir leyendo</button>
+    </div>
+    <p class="nota">Se abre en otra pestaña.</p>
+  </div>
+</dialog>
+
+<script src="js/ediciones.js"></script>
+<script src="js/destinos.js"></script>
+<script type="module">
+/* Lector de la revista: enseña el PDF dentro de la web con PDF.js.
+   - Los enlaces del índice saltan a su página.
+   - Los enlaces que salen de la web (QR, ferias, delegaciones) enseñan antes el aviso "Vas a salir de la página".
+   Se usa así: lector.html?n=1 (número de la edición, de js/ediciones.js). Con #p-5 abre en la página 5. */
+const $ = s => document.querySelector(s);
+const alto = () => document.documentElement.style.setProperty("--alto", $(".barra").offsetHeight + "px");
+alto(); addEventListener("resize", alto);
+const pide = new URLSearchParams(location.search).get("n");
+const ed = EDICIONES.find(e => String(e.numero) === pide)
+  || EDICIONES.find(e => e.enlace && !(e.sale && Date.now() < Date.parse(e.sale)));
+const fechaLarga = iso => {
+  const f = new Date(iso), o = { timeZone: "Europe/Madrid" };
+  return new Intl.DateTimeFormat("es-ES", { ...o, day: "numeric", month: "long" }).format(f) + " a las " + new Intl.DateTimeFormat("es-ES", { ...o, hour: "2-digit", minute: "2-digit" }).format(f);
+};
+const mensaje = (img, titulo, html, botones) => {
+  $("#paginas").innerHTML = `<div class="mensaje"><img src="${img}" alt=""><h2>${titulo}</h2><p>${html}</p><div class="fila">${botones}</div></div>`;
+};
+
+if (!ed || !ed.enlace) {
+  mensaje("img/moka-mesa.webp", "Esta edición no existe", "Puede que el enlace esté mal escrito o que la edición aún no haya salido.", `<a class="btn" href="index.html#ediciones">Ver las ediciones</a>`);
+} else if (ed.sale && Date.now() < Date.parse(ed.sale)) {
+  $("#titulo").textContent = `Edición ${ed.numero}`;
+  mensaje("img/moka-mesa.webp", "Todavía no", `La edición ${ed.numero} sale el <strong>${fechaLarga(ed.sale)}</strong>. Moka la está guardando bajo llave (y bajo la cabeza).`, `<a class="btn" href="index.html">Volver a La Extraordinaria</a>`);
+  setTimeout(() => location.reload(), Math.min(Date.parse(ed.sale) - Date.now() + 1500, 2 ** 31 - 1));
+} else {
+  abre(ed);
+}
+
+async function abre(ed) {
+  document.title = `Edición ${ed.numero}: ${ed.titulo} · La Extraordinaria`;
+  $("#titulo").innerHTML = `<small>Edición ${ed.numero}</small>`;
+  $("#titulo").append(ed.titulo);
+  $("#pdf").href = ed.enlace;
+  $("#paginas").innerHTML = `<div class="mensaje"><img src="img/moka-cafe.webp" alt=""><h2>Abriendo la revista…</h2><p>Un segundo, que Moka está pasando las páginas.</p></div>`;
+
+  let pdfjs, pdf;
+  const urlPdf = new URL(ed.enlace, location.href).href;
+  try {
+    pdfjs = await import("./js/pdfjs/pdf.min.js");
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL("js/pdfjs/pdf.worker.min.js", location.href).href;
+    pdf = await pdfjs.getDocument({ url: urlPdf, wasmUrl: new URL("js/pdfjs/wasm/", location.href).href, isEvalSupported: false }).promise;
+  } catch (err) {
+    console.error(err);
+    const local = location.protocol === "file:";
+    mensaje("img/moka-mesa.webp", "No se ha podido abrir",
+      local ? "El lector solo funciona con la web subida a internet. Para probarlo en tu ordenador, abre la web con «Abrir web en local.bat»."
+            : "Algo ha fallado al cargar la revista. Prueba a recargar la página o descárgala en PDF.",
+      `<a class="btn" href="${ed.enlace}" download>Descargar el PDF</a><a class="btn claro" href="index.html">Volver</a>`);
+    return;
+  }
+
+  const N = pdf.numPages, cont = $("#paginas"), visor = $("#visor");
+  $("#total").textContent = `de ${N}`;
+  $("#mandos").hidden = false; alto();
+  cont.innerHTML = "";
+
+  /* Tamaño de cada página y su hueco */
+  const hojas = [];
+  for (let i = 1; i <= N; i++) {
+    const p = await pdf.getPage(i), v = p.getViewport({ scale: 1 });
+    const d = document.createElement("section");
+    d.className = "hoja"; d.id = "p-" + i; d.style.aspectRatio = `${v.width} / ${v.height}`;
+    d.setAttribute("aria-label", `Página ${i} de ${N}`);
+    d.innerHTML = `<div class="cargando" aria-hidden="true">Página ${i}…</div>`;
+    cont.append(d);
+    hojas.push({ i, p, v, d, canvas: null, escala: 0, tarea: null, enlaces: false });
+  }
+
+  /* Zoom: ancho de la columna de páginas */
+  const NIVELES = [1, 1.35, 1.75, 2.25];
+  let nivel = 0;
+  const base = () => Math.min(900, visor.clientWidth - 22);
+  const ponAncho = () => {
+    cont.style.width = Math.round(base() * NIVELES[nivel]) + "px";
+    $("#menos").disabled = nivel === 0; $("#mas").disabled = nivel === NIVELES.length - 1;
+  };
+  ponAncho();
+
+  /* Dibujar y borrar páginas según se acercan o se alejan (para no gastar memoria en el móvil) */
+  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  async function pinta(h) {
+    const ancho = h.d.clientWidth;
+    if (!ancho) return;
+    const escala = Math.min(ancho * dpr(), 2600) / h.v.width;
+    if (h.canvas && Math.abs(escala - h.escala) < 0.01) return;
+    if (h.tarea) { h.tarea.cancel(); h.tarea = null; }
+    const vp = h.p.getViewport({ scale: escala });
+    const c = document.createElement("canvas");
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    c.setAttribute("aria-hidden", "true");
+    h.escala = escala;
+    try {
+      h.tarea = h.p.render({ canvas: c, viewport: vp });
+      await h.tarea.promise;
+    } catch (e) { if (e?.name !== "RenderingCancelledException") console.error(e); return; }
+    h.tarea = null;
+    if (h.canvas) h.canvas.replaceWith(c); else { h.d.querySelector(".cargando")?.remove(); h.d.prepend(c); }
+    h.canvas = c;
+    if (!h.enlaces) { h.enlaces = true; ponEnlaces(h); ponTexto(h); }
+  }
+  function borra(h) {
+    if (h.tarea) { h.tarea.cancel(); h.tarea = null; }
+    if (!h.canvas) return;
+    h.canvas.width = h.canvas.height = 0; h.canvas.remove(); h.canvas = null; h.escala = 0;
+    if (!h.d.querySelector(".cargando")) h.d.insertAdjacentHTML("afterbegin", `<div class="cargando" aria-hidden="true">Página ${h.i}…</div>`);
+  }
+  const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pinta(hojas[+e.target.id.slice(2) - 1]); }), { rootMargin: "120% 0px" });
+  const lejos = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) borra(hojas[+e.target.id.slice(2) - 1]); }), { rootMargin: "400% 0px" });
+  hojas.forEach(h => { cerca.observe(h.d); lejos.observe(h.d); });
+  const repinta = () => hojas.forEach(h => {
+    if (!h.canvas) return;
+    const r = h.d.getBoundingClientRect();
+    if (r.bottom > -innerHeight && r.top < innerHeight * 2) pinta(h); else borra(h);
+  });
+
+  /* Enlaces de cada página */
+  async function ponEnlaces(h) {
+    const an = await h.p.getAnnotations({ intent: "display" });
+    for (const a of an) {
+      if (a.subtype !== "Link") continue;
+      const r = [...h.v.convertToViewportPoint(a.rect[0], a.rect[1]), ...h.v.convertToViewportPoint(a.rect[2], a.rect[3])];
+      const L = Math.min(r[0], r[2]) / h.v.width * 100, T = Math.min(r[1], r[3]) / h.v.height * 100;
+      const W = Math.abs(r[2] - r[0]) / h.v.width * 100, H = Math.abs(r[3] - r[1]) / h.v.height * 100;
+      const el = document.createElement("a");
+      el.className = "enlace";
+      el.style.cssText = `left:${L}%;top:${T}%;width:${W}%;height:${H}%`;
+      if (a.dest) {
+        const dest = typeof a.dest === "string" ? await pdf.getDestination(a.dest) : a.dest;
+        if (!dest) continue;
+        const n = (typeof dest[0] === "object" ? await pdf.getPageIndex(dest[0]) : dest[0]) + 1;
+        el.href = "#p-" + n;
+        el.setAttribute("aria-label", `Ir a la página ${n}`);
+        el.addEventListener("click", ev => { ev.preventDefault(); ve(n); });
+      } else {
+        const crudo = a.url || a.unsafeUrl;
+        if (!crudo) continue;
+        let u;
+        try { u = new URL(crudo, urlPdf); } catch { continue; }
+        const dentro = u.origin === location.origin && /\.html$/.test(u.pathname);
+        if (dentro) {
+          // Otra página de la web (por ejemplo, los pasatiempos): va directa
+          const pas = /pasatiempos/.test(u.pathname), cual = { crucigrama: "el crucigrama", sopa: "la sopa de letras", sudoku: "el sudoku", palabras: "las palabras del día" }[u.hash.slice(1)];
+          aviso(el, { nombre: pas ? `a los pasatiempos online${cual ? ", para hacer " + cual : ""}` : "a otra página de La Extraordinaria", url: u.href, sitio: pas ? "Pasatiempos de La Extraordinaria" : "La Extraordinaria" });
+        } else {
+          if (!/^(https?|mailto):$/.test(u.protocol)) continue;
+          // Si el enlace está en js/destinos.js, el aviso dice su nombre
+          const igual = x => x.replace(/^https?:\/\//, "").replace(/\/$/, "");
+          const conocido = Object.values(DESTINOS).find(x => igual(x.url) === igual(u.href));
+          aviso(el, conocido || { nombre: "a otra página", url: u.href });
+        }
+      }
+      h.d.append(el);
+    }
+    // Enlaces que solo están en la web (js/ediciones.js → extras)
+    for (const x of (ed.extras || []).filter(x => x.pagina === h.i)) {
+      const [a, b, c, d] = x.rect, W = h.v.width / h.v.scale, H = h.v.height / h.v.scale;
+      const el = document.createElement("a");
+      el.className = "enlace" + (x.redondo ? " redondo" : "");
+      el.style.cssText = `left:${a / W * 100}%;top:${b / H * 100}%;width:${(c - a) / W * 100}%;height:${(d - b) / H * 100}%`;
+      aviso(el, x);
+      h.d.append(el);
+    }
+  }
+  function aviso(el, d) {
+    el.href = d.url;
+    el.setAttribute("aria-label", "Enlace " + d.nombre);
+    el.addEventListener("click", ev => { ev.preventDefault(); avisa(d, el); });
+  }
+
+  /* Texto de cada página para lectores de pantalla */
+  async function ponTexto(h) {
+    try {
+      const t = await h.p.getTextContent();
+      const p = document.createElement("div");
+      p.className = "solo-lector";
+      p.textContent = t.items.map(x => x.str + (x.hasEOL ? "\n" : "")).join(" ").replace(/\s+/g, " ").trim();
+      h.d.prepend(p);
+    } catch {}
+  }
+
+  /* Aviso al salir */
+  const dlg = $("#salir");
+  let quien = null;
+  function avisa(d, el) {
+    quien = el;
+    const sitio = d.sitio || new URL(d.url).hostname.replace(/^www\./, "") || d.url;
+    const dst = $("#salir-destino");
+    dst.textContent = "";
+    dst.append("Este enlace te lleva ", Object.assign(document.createElement("strong"), { textContent: d.nombre }), ", en:", document.createElement("br"),
+      Object.assign(document.createElement("span"), { className: "dominio", textContent: sitio }));
+    $("#salir-ir").href = d.url;
+    $("#salir-ir").textContent = /pasatiempos/.test(d.url) ? "Ir a los pasatiempos" : "Ir a " + sitio;
+    dlg.showModal();
+  }
+  $("#salir-no").addEventListener("click", () => dlg.close());
+  $("#salir-ir").addEventListener("click", () => setTimeout(() => dlg.close(), 50));
+  dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => quien?.focus());
+
+  /* Navegación */
+  let actual = 1;
+  const ve = (n, suave = true) => {
+    n = Math.max(1, Math.min(N, n));
+    hojas[n - 1].d.scrollIntoView({ behavior: suave && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    marca(n); $("#vivo").textContent = `Página ${n} de ${N}`;
+  };
+  const marca = n => {
+    if (n === actual && $("#num").value === String(n)) return;
+    actual = n; if (document.activeElement !== $("#num")) $("#num").value = n;
+    $("#ant").disabled = n === 1; $("#sig").disabled = n === N;
+    history.replaceState(null, "", location.pathname + location.search + (n > 1 ? "#p-" + n : ""));
+  };
+  marca(1); $("#ant").disabled = true;
+  let pendiente = false;
+  addEventListener("scroll", () => {
+    if (pendiente) return; pendiente = true;
+    requestAnimationFrame(() => {
+      pendiente = false;
+      const medio = innerHeight * 0.4;
+      let n = 1;
+      for (const h of hojas) { if (h.d.getBoundingClientRect().top <= medio) n = h.i; else break; }
+      marca(n);
+    });
+  }, { passive: true });
+  $("#ant").addEventListener("click", () => ve(actual - 1));
+  $("#sig").addEventListener("click", () => ve(actual + 1));
+  // Escribir un número salta a esa página: al pulsar Intro, al salir de la casilla o al dejar de escribir
+  let espera;
+  const salta = () => {
+    clearTimeout(espera);
+    const n = parseInt($("#num").value, 10);
+    if (n >= 1 && n <= N) { if (n !== actual || hojas[n - 1].d.getBoundingClientRect().top > innerHeight / 2) ve(n); }
+    else $("#num").value = actual;
+    tocado = false;
+  };
+  $("#num").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(salta, 900); });
+  $("#num").addEventListener("change", salta);
+  $("#num").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); salta(); $("#num").blur(); } });
+  $("#num").addEventListener("blur", () => { $("#num").value = actual; });
+  // al entrar en la casilla (o después de saltar), el primer número que escribas sustituye al que había
+  let tocado = false;
+  $("#num").addEventListener("focus", () => { tocado = false; $("#num").select(); });
+  $("#num").addEventListener("keydown", ev => { if (/^\d$/.test(ev.key) && !tocado) { $("#num").value = ""; tocado = true; } });
+  const zoom = d => {
+    const n = actual, antes = hojas[n - 1].d.getBoundingClientRect().top;
+    nivel = Math.max(0, Math.min(NIVELES.length - 1, nivel + d)); ponAncho();
+    // que la página que estabas leyendo no se mueva de sitio
+    scrollBy(0, hojas[n - 1].d.getBoundingClientRect().top - antes);
+    visor.scrollLeft = (visor.scrollWidth - visor.clientWidth) / 2;
+    repinta();
+  };
+  $("#mas").addEventListener("click", () => zoom(1));
+  $("#menos").addEventListener("click", () => zoom(-1));
+  addEventListener("keydown", ev => {
+    if (dlg.open || ev.target.matches("input")) return;
+    if (ev.key === "ArrowRight" || ev.key === "PageDown" && ev.ctrlKey) { ve(actual + 1); ev.preventDefault(); }
+    if (ev.key === "ArrowLeft" || ev.key === "PageUp" && ev.ctrlKey) { ve(actual - 1); ev.preventDefault(); }
+  });
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { ponAncho(); repinta(); }, 200); });
+
+  const ini = /^#p-(\d+)$/.exec(location.hash);
+  if (ini) requestAnimationFrame(() => ve(+ini[1], false));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasatiempos · La Extraordinaria</title>
+<meta name="description" content="Los pasatiempos de La Extraordinaria para hacer online: crucigrama, sopa de letras, sudoku y palabras del día.">
+<link rel="icon" href="img/cafe-liso-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/cafe-liso-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/cafe-liso-180.png">
+<script>document.documentElement.classList.add("js");try{for(const a of JSON.parse(localStorage.getItem("ajustes")||"[]"))document.documentElement.classList.add(a)}catch{}</script>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2);font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2);font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-bold.woff2);font-weight:700;font-display:swap}
+:root{--azul:#2f4884;--noche:#1d2f5c;--crema:#f6eee1;--tinta:#111318;--rojo:#b3202a;--sol:#fbc926;--celda:#a9c5ec;--hueco:#f7cf6b;--bien:#2e7d4f;
+ --titular:Anton,Impact,sans-serif;--texto:Literata,Georgia,serif;--mano:Caveat,cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:#fff;color:var(--tinta);font:1.0625rem/1.6 var(--texto);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,.btn,nav{font-family:var(--titular);font-weight:400}
+button,input{font:inherit;color:inherit}
+a,button,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 9px var(--sol)}
+img{max-width:100%;height:auto;display:block}
+.w{width:min(1000px,100% - 2rem);margin-inline:auto}
+.mano{font:700 1.5rem/1.2 var(--mano)}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.4rem 1.3rem;border:2px solid var(--tinta);border-radius:2rem;background:var(--azul);color:#fff;font-size:1.05rem;text-decoration:none;cursor:pointer}
+.btn.claro{background:#fff;color:var(--tinta)}
+@media(hover:hover){.btn:hover{background:var(--noche);text-decoration:underline}.btn.claro:hover{background:var(--crema)}}
+.btn:active{transform:scale(.96)}
+.mandos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.aviso{min-height:1.6em;margin-top:.6rem;font-weight:700}
+.aviso.ok{color:var(--bien)}.aviso.mal{color:var(--rojo)}
+.grande{font-size:125%}
+.sencilla{--titular:Atkinson,Verdana,sans-serif;--texto:Atkinson,Verdana,sans-serif;--mano:Atkinson,Verdana,sans-serif}
+.sencilla :is(h1,h2,h3,.btn,nav){font-weight:700}
+.contraste{--azul:#00205b;--celda:#fff;--hueco:#fff;--crema:#fff;--tinta:#000;--rojo:#8a0010}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ═════════ CABECERA ═════════ -->
+<style>
+header{background:var(--azul);color:#fff;padding-bottom:1.2rem}
+.barra{display:flex;align-items:center;gap:.8rem;padding-block:.6rem}
+.barra .linea{flex:1;height:2px;background:#fff}
+.barra a{color:#fff;text-decoration:none;border:2px solid #fff;border-radius:2rem;padding:.35rem 1rem;font:400 1rem/1.4 var(--titular);white-space:nowrap}
+.sencilla .barra a{font-weight:700}
+@media(hover:hover){.barra a:hover{background:#fff;color:var(--tinta)}}
+header{overflow:hidden}
+.portada{display:grid;grid-template-columns:1fr auto;gap:0 1.5rem;align-items:end}
+header h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.05;text-transform:uppercase;margin-top:.8rem}
+header p{max-width:72ch;font-size:1.1rem}
+.duo{position:relative;width:clamp(150px,26vw,300px);height:clamp(130px,21vw,250px);margin-bottom:-1.2rem}
+.duo img{position:absolute;bottom:0;filter:drop-shadow(0 4px 0 #0003)}
+.duo img:first-child{left:0;width:56%}.duo img:last-child{right:0;width:52%}
+@media(max-width:640px){.portada{grid-template-columns:1fr}.duo{justify-self:center;margin-top:1rem}}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--azul)}
+nav li{flex:none}
+#espera{padding-block:3rem 4rem;text-align:center}
+#espera img{width:220px;margin:0 auto 1rem}
+#espera h2{font-size:clamp(2.2rem,7vw,3.4rem);text-transform:uppercase}
+#espera p{max-width:40ch;margin:.6rem auto 1.4rem}
+.cerrado main,.cerrado nav,.cerrado footer,.cerrado .barra a+.linea+a{display:none}
+nav ul{display:flex;gap:.4rem;overflow-x:auto;padding-block:.5rem;scrollbar-width:none}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--tinta);padding:.35rem .9rem;border-radius:2rem;border:2px solid var(--azul);font-size:1rem}
+nav a[aria-current]{background:var(--azul);color:#fff}
+</style>
+<header>
+  <div class="w">
+    <div class="barra"><a href="index.html">← La Extraordinaria</a><span class="linea"></span><a href="lector.html?n=1">Leer la revista</a></div>
+    <div class="portada"><div><h1>No tienes nada mejor que hacer</h1>
+    <p>Los pasatiempos de la edición de diciembre, para hacerlos online. Lo que vas haciendo se guarda en este navegador, así que puedes dejarlo a medias y volver después de clase.</p></div>
+    <div class="duo" aria-hidden="true"><img src="img/moka-cafe.webp" alt=""><img src="img/upi-diez.webp" alt=""></div></div>
+  </div>
+</header>
+<nav aria-label="Pasatiempos"><div class="w"><ul>
+  <li><a href="#crucigrama">Crucigrama</a></li><li><a href="#sopa">Sopa de letras</a></li><li><a href="#sudoku">Sudoku</a></li><li><a href="#palabras">Palabras del día</a></li>
+</ul></div></nav>
+
+<div id="espera" hidden><div class="w"><img src="img/moka-mesa.webp" alt=""><h2>Todavía no</h2><p>Los pasatiempos salen con la revista el <strong id="espera-fecha">21 de diciembre a las 14:00</strong>. Moka los está guardando bajo llave (y bajo la cabeza).</p><a class="btn" href="index.html">Volver a La Extraordinaria</a></div></div>
+<main>
+<!-- ═════════ CRUCIGRAMA ═════════ -->
+<style>
+section{padding-block:2.6rem 3rem}
+section+section{border-top:3px solid var(--tinta)}
+section h2{font-size:clamp(2rem,6vw,3rem);line-height:1.1;text-transform:uppercase}
+.titular{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.titular img{width:clamp(80px,16vw,150px);flex:none;margin-bottom:-.6rem}
+section .mano{color:var(--azul);margin:.2rem 0 1rem}
+#pista{position:sticky;top:3.6rem;z-index:5;background:var(--crema);border:2px solid var(--tinta);padding:.6rem .9rem;margin-bottom:.8rem;min-height:3.4rem}
+#pista strong{font-family:var(--titular);font-weight:400;margin-right:.4rem}
+.sencilla #pista strong{font-weight:700}
+.marco{overflow-x:auto;padding:.4rem .4rem .8rem;background:#fff}
+#rejilla{display:grid;gap:0;width:max-content;margin-inline:auto}
+#rejilla div{position:relative;width:var(--t);height:var(--t)}
+#rejilla input{width:100%;height:100%;padding:0;border:1.5px solid var(--tinta);border-radius:0;background:var(--celda);text-align:center;text-transform:uppercase;font:700 calc(var(--t)*.56)/1 Atkinson,Verdana,sans-serif;caret-color:transparent;margin:0}
+#rejilla input:focus{outline:0;box-shadow:none;background:var(--sol)}
+#rejilla .activa input{background:#dce9fb}
+#rejilla .activa input:focus{background:var(--sol)}
+#rejilla .mala input{color:var(--rojo);text-decoration:line-through}
+#rejilla .num{display:grid;place-items:center;background:var(--hueco);border:1.5px solid var(--tinta);font:700 calc(var(--t)*.42)/1 Atkinson,Verdana,sans-serif}
+.pistas{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:1.6rem}
+.pistas h3{font-size:1.5rem;margin-bottom:.5rem}
+.pistas button{display:flex;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-radius:.4rem;padding:.45rem .5rem;cursor:pointer;line-height:1.4}
+.pistas button b{flex:none;min-width:1.6rem;color:var(--rojo)}
+.pistas button[aria-pressed=true]{background:var(--sol)}
+.pistas button.hecha span{text-decoration:line-through;opacity:.6}
+@media(max-width:700px){.pistas{grid-template-columns:1fr}}
+</style>
+<section id="crucigrama" aria-labelledby="t-cruci"><div class="w">
+  <div class="titular"><div><h2 id="t-cruci">Crucigrama</h2>
+  <p class="mano">chiqui pista: son escuelas de la UPM. Chiqui² pista: están en la sopa de letras</p></div><img src="img/upi-atenta.webp" alt=""></div>
+  <p id="pista" role="status">Toca una casilla o una pista para empezar.</p>
+  <div class="marco"><div id="rejilla"></div></div>
+  <div class="mandos"><button class="btn" id="c-comprobar">Comprobar</button><button class="btn claro" id="c-borrar">Borrar todo</button></div>
+  <p class="aviso" id="c-aviso" role="status"></p>
+  <div class="pistas"><div><h3>Horizontal</h3><ul id="p-h"></ul></div><div><h3>Vertical</h3><ul id="p-v"></ul></div></div>
+</div></section>
+
+<!-- ═════════ SOPA ═════════ -->
+<style>
+#tablero{display:grid;grid-template-columns:repeat(20,1fr);width:min(100%,36rem);margin-inline:auto;border:2px solid var(--azul);background:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#tablero button{aspect-ratio:1;padding:0;border:0;border-right:1px solid #c4cfe2;border-bottom:1px solid #c4cfe2;background:none;font:700 clamp(.72rem,3.4vw,1.15rem)/1 Atkinson,Verdana,sans-serif;color:var(--azul);cursor:pointer}
+#tablero button.inicio{background:var(--sol)}
+#tablero button.marca{background:#ffe48a}
+#tablero button.hallada{background:#bfe3c8;color:var(--tinta)}
+#tablero button.hallada.marca{background:#ffe48a}
+.palabras{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:1.2rem}
+.palabras li{font-weight:700;letter-spacing:.02em}
+.palabras li.ya{text-decoration:line-through;color:var(--bien)}
+</style>
+<section id="sopa" aria-labelledby="t-sopa"><div class="w">
+  <div class="titular"><div><h2 id="t-sopa">Sopa de letras</h2>
+  <p class="mano">pulsa la primera letra y luego la última (o arrastra)</p></div><img src="img/moka-mesa.webp" alt=""></div>
+  <div id="tablero" role="group" aria-label="Sopa de letras de 20 por 20"></div>
+  <p class="aviso" id="s-aviso" role="status"></p>
+  <ul class="palabras" id="s-lista"></ul>
+  <div class="mandos"><button class="btn claro" id="s-borrar">Empezar de nuevo</button></div>
+</div></section>
+
+<!-- ═════════ SUDOKU ═════════ -->
+<style>
+.sudoku{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,15rem);gap:1.4rem 2.4rem;align-items:start;justify-content:center}
+#sudo{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid #7b2240;background:#fff}
+#sudo button b{font:inherit}
+#sudo button{aspect-ratio:1;padding:0;border:0;border-right:1px solid #d9b4c1;border-bottom:1px solid #d9b4c1;background:#fff;font:700 clamp(1.1rem,5.4vw,1.75rem)/1 Atkinson,Verdana,sans-serif;color:var(--azul);cursor:pointer}
+#sudo button:nth-child(3n){border-right:3px solid #7b2240}
+#sudo button:nth-child(9n){border-right:0}
+#sudo button:nth-child(n+19):nth-child(-n+27),#sudo button:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid #7b2240}
+#sudo button.fija{color:var(--tinta);background:#f7e9ee}
+#sudo button.mismo{background:#fbe3a3}
+#sudo button.sel{background:var(--sol)}
+#sudo button.mala{color:var(--rojo);text-decoration:line-through}
+.teclado{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.teclado button{min-height:3.2rem;border:2px solid var(--tinta);border-radius:.6rem;background:#fff;font:700 1.4rem/1 Atkinson,Verdana,sans-serif;cursor:pointer}
+.teclado button:active{background:var(--sol)}
+@media(max-width:700px){.sudoku{grid-template-columns:1fr}}
+</style>
+<section id="sudoku" aria-labelledby="t-sudo"><div class="w">
+  <div class="titular"><div><h2 id="t-sudo">Sudoku</h2>
+  <p class="mano">elige una casilla y luego un número</p></div><img src="img/upi-mira-moka.webp" alt=""></div>
+  <div class="sudoku">
+    <div id="sudo" role="group" aria-label="Sudoku de 9 por 9"></div>
+    <div>
+      <div class="teclado" id="teclado" role="group" aria-label="Números"></div>
+      <div class="mandos"><button class="btn" id="d-comprobar">Comprobar</button><button class="btn claro" id="d-borrar">Borrar todo</button></div>
+      <p class="aviso" id="d-aviso" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═════════ PALABRAS DEL DÍA ═════════ -->
+<style>
+#palabras{background:#e8f6e4}
+.anagrama{padding:1.1rem 0;border-bottom:2px dashed #2e6b3a}
+.anagrama:last-child{border-bottom:0}
+.fichas{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.fichas button{width:2.5rem;height:2.7rem;border:0;font:400 1.4rem/1 var(--titular);color:#fff;cursor:pointer;rotate:var(--g)}
+.fichas button:disabled{opacity:.22;cursor:default}
+.pistita{display:inline-block;background:#fff;border-radius:2rem;padding:.1rem .8rem;font-size:.95rem;margin-bottom:.4rem}
+.anagrama label{display:block;font-weight:700;margin-top:.3rem}
+.fila{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.fila input{flex:1 1 14rem;min-height:2.9rem;padding:.3rem .8rem;border:2px solid var(--tinta);border-radius:.5rem;font:700 1.2rem/1 Atkinson,Verdana,sans-serif;text-transform:uppercase;letter-spacing:.12em;background:#fff}
+.anagrama.ok input{border-color:var(--bien);background:#d7f0dc}
+.anagrama .aviso{margin-top:.3rem}
+</style>
+<section id="palabras" aria-labelledby="t-pal"><div class="w">
+  <div class="titular"><div><h2 id="t-pal">Palabras del día</h2>
+  <p class="mano">ordena las palabras, con temática universitaria</p></div><img src="img/juntos-leyendo.webp" alt=""></div>
+  <div id="anagramas"></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--azul);color:#fff;padding-block:2rem;text-align:center}
+footer p{max-width:46ch;margin:0 auto 1rem}
+</style>
+<footer><div class="w">
+  <img src="img/moka-sentada.webp" alt="" style="width:130px;margin:-3.6rem auto .8rem">
+  <p>Las soluciones las colgaremos en nuestras historias más adelante. Hasta entonces, el botón «Comprobar» te dice si vas bien.</p>
+  <a class="btn claro" href="index.html">Volver a La Extraordinaria</a>
+</div></footer>
+
+<script src="js/ediciones.js"></script>
+<script>
+/* Hasta esta hora (de España) los pasatiempos no se ven */
+// La hora de salida se toma de js/ediciones.js (la edición cuyos pasatiempos son esta página)
+const SALE = (EDICIONES.find(e => e.pasatiempos === "pasatiempos.html") || {}).sale || "2000-01-01T00:00:00Z";
+if (Date.now() < Date.parse(SALE)) {
+  document.documentElement.classList.add("cerrado"); document.getElementById("espera").hidden = false;
+  const f = new Date(SALE), o = { timeZone: "Europe/Madrid" };
+  document.getElementById("espera-fecha").textContent = new Intl.DateTimeFormat("es-ES", { ...o, day: "numeric", month: "long" }).format(f) + " a las " + new Intl.DateTimeFormat("es-ES", { ...o, hour: "2-digit", minute: "2-digit" }).format(f);
+  setTimeout(() => location.reload(), Math.min(Date.parse(SALE) - Date.now() + 1500, 2 ** 31 - 1));
+}
+/* ════════════════════════════════════════════════════════════════
+   DATOS DE LOS PASATIEMPOS (edición 1, diciembre de 2026)
+   ════════════════════════════════════════════════════════════════ */
+
+/* Crucigrama: [número, fila, columna, sentido, solución, pista].
+   La fila y la columna son las de la primera letra; "h" horizontal, "v" vertical. */
+const CRUCI = [
+  [1, 2, 2, "h", "SISTEMASINFORMATICOS", "Los magos del código y las bases de datos en el Campus Sur."],
+  [2, 7, 3, "h", "TELECOS", "Gracias a ellos tienes WiFi, 5G y llamadas sin cortes desde Ciudad Universitaria."],
+  [3, 9, 2, "h", "DISEÑOINDUSTRIAL", "Detrás de cada objeto cotidiano bonito y ergonómico que usas hoy, hubo alguien de aquí."],
+  [4, 12, 1, "h", "EPES", "Ven patrones donde los demás solo vemos números y aciertan con las probabilidades."],
+  [5, 12, 7, "h", "EDIFICACION", "Los que hacen magia en la obra para que los edificios se levanten seguros y en pie."],
+  [6, 4, 20, "h", "AGRONOMOS", "Saben exactamente qué le pasa a tu planta antes de que se le caiga la primera hoja."],
+  [7, 6, 25, "h", "INEF", "Los que tienen más energía de todo el campus y hacen del deporte su ciencia."],
+  [8, 8, 26, "h", "SISTEMASTELECO", "Los expertos en redes, sonido e imagen que conectan el mundo desde el Campus Sur."],
+  [9, 14, 25, "h", "TOPOGRAFIA", "Los que miden el mundo al milímetro con sus trípodes y hacen los mapas posibles."],
+  [10, 2, 3, "v", "INDUSTRIALES", "Los todoterreno de la ingeniería: igual te diseñan una fábrica que te organizan una empresa."],
+  [11, 5, 12, "v", "MINAS", "Los expertos en energía, rocas y en descubrir qué esconde la Tierra bajo nuestros pies."],
+  [12, 9, 16, "v", "AERO", "Si vuela, tiene alas o va al espacio, es cosa suya."],
+  [13, 1, 16, "v", "NAVALES", "Diseñan barcos y estructuras marinas en plena capital sin tener playa cerca."],
+  [14, 1, 20, "v", "MODA", "Los únicos que vienen a clase con outfits de pasarela mientras el resto vamos en sudadera."],
+  [15, 1, 23, "v", "INFORMATICA", "Los creadores del software y la inteligencia artificial desde su base en Montegancedo."],
+  [16, 2, 26, "v", "CAMINOS", "Si hay un puente gigante, una presa o una autopista, tiene su firma."],
+  [17, 3, 34, "v", "ARQUITECTURA", "Convierten ideas en planos y dibujan el paisaje de nuestras ciudades."],
+  [18, 7, 39, "v", "MONTES", "Sus aulas favoritas están al aire libre, cuidando los bosques y la naturaleza."]
+];
+
+const SOPA = ["AGXLEBITAJHMEHISVWAU","DNOICACIFIDERUNIAORF","IEDNHFENILCUDTSSBWQE","SKZBAUAPMRFSONIMACUA","EYBACIKUEAUABDSAUEIA","ÑFUMODALRSMNUZTJODTC","OXLFNLGHFGYTZBEYLREI","INDUSTRIALESNUMCELCT","NAEBHNOJUJAXPLAEROTA","DHDUVANZDKJRQISALDUM","UTRZIVOMZRYIJNTJRZRR","SCLNPAMEIYCUEFETIBAO","TBOPALOKANRPHOLESULF","RAVQFESYJPAMEREOALON","IDAJBSOFYURSKOCELETI","ARKECPNXCIEEYYOTMFCA","LIAIFARGOPOTFEMUIEUE","KLERMELRPATNXSSNLORR","SISTEMASINFORMATICOS","VNFYRCUAJNEMIJRAINUO"];
+const SOPA_PALABRAS = ["MODA", "INEF", "MINAS", "CAMINO", "AERO", "TELECO", "MONTES", "NAVALES", "TOPOGRAFIA", "EDIFICACION", "AGRONOMOS", "EPES", "ARQUITECTURA", "INFORMATICA", "INDUSTRIALES", "DISEÑOINDUSTRIAL", "SISTEMASINFORMATICOS", "SISTEMASTELECO"];
+
+const SUDOKU = ["_5_83_4__", "9_____3__", "__35__28_", "_3_15___6", "_45______", "__6__4_73", "__8_1____", "4_97___1_", "_6_9_8_3_"];
+const SUDOKU_SOL = ["257831469", "984672351", "613549287", "832157946", "745396128", "196284573", "378415692", "429763815", "561928734"];
+
+const ANAGRAMAS = [["IANROTEXADRIAR", "EXTRAORDINARIA", "Qué preciosa revista..."], ["DITOSCRE", "CREDITOS", "Se lloran en julio"], ["TERIAFECA", "CAFETERIA", "Tu sitio favorito de la escuela"], ["CULARMATRISE", "MATRICULARSE", "Pase a la universidad"]];
+
+/* ═══════════════ A partir de aquí, el funcionamiento ═══════════════ */
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const lee = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const limpia = t => t.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ");
+
+/* ---------- Crucigrama ---------- */
+{
+  const cel = {}, palabras = CRUCI.map(([n, f, c, s, sol, pista]) => {
+    const casillas = [...sol].map((l, i) => { const k = s === "h" ? `${f},${c + i}` : `${f + i},${c}`; (cel[k] ??= { l, p: [] }).p.push(n); return k; });
+    const num = s === "h" ? `${f},${c - 1}` : `${f - 1},${c}`; (cel[num] ??= { n }).n = n;
+    return { n, s, casillas, pista, sol };
+  });
+  const porN = Object.fromEntries(palabras.map(p => [p.n, p]));
+  let filas = 0, cols = 0;
+  for (const k in cel) { const [f, c] = k.split(",").map(Number); filas = Math.max(filas, f + 1); cols = Math.max(cols, c + 1); }
+  const R = $("#rejilla"), datos = lee("cruci", {});
+  R.style.gridTemplateColumns = `repeat(${cols}, var(--t))`;
+  const tam = () => R.style.setProperty("--t", Math.max(matchMedia("(pointer: coarse)").matches ? 30 : 22, Math.min(40, Math.floor(($(".marco").clientWidth - 12) / cols))) + "px");
+  let html = "";
+  for (let f = 0; f < filas; f++) for (let c = 0; c < cols; c++) {
+    const k = `${f},${c}`, x = cel[k];
+    if (!x) html += "<div></div>";
+    else if (x.l) html += `<div data-k="${k}"><input autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Casilla de ${x.p.map(n => n + (porN[n].s === "h" ? " horizontal" : " vertical")).join(" y ")}" value="${datos[k] || ""}"></div>`;
+    else html += `<div class="num" aria-hidden="true">${x.n}</div>`;
+  }
+  R.innerHTML = html; tam(); addEventListener("resize", tam);
+  const inp = k => R.querySelector(`[data-k="${k}"] input`);
+  $("#p-h").innerHTML = palabras.filter(p => p.s === "h").map(p => `<li><button data-n="${p.n}" aria-pressed="false"><b>${p.n}.</b><span>${p.pista}</span></button></li>`).join("");
+  $("#p-v").innerHTML = palabras.filter(p => p.s === "v").map(p => `<li><button data-n="${p.n}" aria-pressed="false"><b>${p.n}.</b><span>${p.pista}</span></button></li>`).join("");
+  let act = null;
+  const marca = (p, k) => {
+    act = p;
+    $$("#rejilla .activa").forEach(e => e.classList.remove("activa"));
+    p.casillas.forEach(x => R.querySelector(`[data-k="${x}"]`).classList.add("activa"));
+    $$(".pistas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.n == p.n));
+    $("#pista").innerHTML = `<strong>${p.n} ${p.s === "h" ? "horizontal" : "vertical"}</strong>${p.pista} <span class="solo-lector">(${p.sol.length} letras)</span>`;
+    if (k) inp(k).focus({ preventScroll: true });
+  };
+  const hechas = () => palabras.forEach(p => $(`.pistas [data-n="${p.n}"]`).classList.toggle("hecha", p.casillas.every(k => inp(k).value)));
+  R.addEventListener("focusin", e => {
+    const k = e.target.parentElement.dataset.k, ps = cel[k].p;
+    if (!act || !ps.includes(act.n)) marca(porN[ps[0]]);
+  });
+  R.addEventListener("click", e => {
+    if (e.target.tagName !== "INPUT") return;
+    const k = e.target.parentElement.dataset.k, ps = cel[k].p;
+    if (act && ps.length > 1 && ps.includes(act.n) && document.activeElement === e.target && e.detail) marca(porN[ps.find(n => n !== act.n)]);
+  });
+  const mueve = (k, d) => { const i = act.casillas.indexOf(k) + d; if (act.casillas[i]) inp(act.casillas[i]).focus(); };
+  const anota = (e, letra) => {
+    const k = e.target.parentElement.dataset.k;
+    e.target.value = letra; e.target.parentElement.classList.remove("mala");
+    datos[k] = letra; guarda("cruci", datos); hechas();
+    if (letra) mueve(k, 1);
+  };
+  R.addEventListener("input", e => {
+    if (e.target.tagName !== "INPUT") return;
+    const t = limpia(e.target.value).replace(/[^A-ZÑ]/g, "");
+    anota(e, t.slice(-1));
+  });
+  R.addEventListener("focusin", e => { if (e.target.tagName === "INPUT") e.target.select(); });
+  R.addEventListener("keydown", e => {
+    if (e.target.tagName !== "INPUT") return;
+    const [f, c] = e.target.parentElement.dataset.k.split(",").map(Number);
+    const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+    if (e.key === "Backspace" && !e.target.value) { e.preventDefault(); const k = e.target.parentElement.dataset.k, j = act.casillas.indexOf(k) - 1; if (j >= 0) { const p = inp(act.casillas[j]); p.focus(); p.value = ""; delete datos[act.casillas[j]]; guarda("cruci", datos); hechas(); } return; }
+    if (d) { e.preventDefault(); const k = `${f + d[0]},${c + d[1]}`; if (cel[k]?.l) { const ps = cel[k].p, s = d[0] ? "v" : "h"; marca(porN[ps.find(n => porN[n].s === s) ?? ps[0]], k); } }
+  });
+  $$(".pistas button").forEach(b => b.onclick = () => {
+    const p = porN[b.dataset.n], k = p.casillas.find(x => !inp(x).value) || p.casillas[0];
+    marca(p, k); R.querySelector(`[data-k="${k}"]`).scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+  });
+  $("#c-comprobar").onclick = () => {
+    let vacias = 0, malas = 0;
+    for (const k in cel) if (cel[k].l) { const v = inp(k).value, mal = v && v !== cel[k].l; R.querySelector(`[data-k="${k}"]`).classList.toggle("mala", !!mal); if (!v) vacias++; if (mal) malas++; }
+    const a = $("#c-aviso");
+    a.className = "aviso " + (malas ? "mal" : "ok");
+    a.textContent = malas ? `Hay ${malas} letra${malas > 1 ? "s" : ""} que no encaja${malas > 1 ? "n" : ""}: están tachadas en rojo.` : vacias ? `Todo bien de momento. Te quedan ${vacias} casillas.` : "¡Crucigrama completo! Moka está impresionada (no lo dirá).";
+  };
+  $("#c-borrar").onclick = () => { for (const k in datos) delete datos[k]; guarda("cruci", datos); $$("#rejilla input").forEach(i => i.value = ""); $$("#rejilla .mala").forEach(e => e.classList.remove("mala")); $("#c-aviso").textContent = ""; hechas(); };
+  hechas();
+}
+
+/* ---------- Sopa de letras ---------- */
+{
+  const T = $("#tablero"), N = SOPA.length, halladas = new Set(lee("sopa", []));
+  T.innerHTML = SOPA.map((f, r) => [...f].map((l, c) => `<button data-r="${r}" data-c="${c}" tabindex="${r + c ? -1 : 0}">${l}<span class="solo-lector">, fila ${r + 1}, columna ${c + 1}</span></button>`).join("")).join("");
+  const b = (r, c) => T.children[r * N + c];
+  const linea = (a, z) => {
+    const dr = Math.sign(z[0] - a[0]), dc = Math.sign(z[1] - a[1]), n = Math.max(Math.abs(z[0] - a[0]), Math.abs(z[1] - a[1]));
+    if (!(a[0] === z[0] || a[1] === z[1] || Math.abs(z[0] - a[0]) === Math.abs(z[1] - a[1]))) return null;
+    return Array.from({ length: n + 1 }, (_, i) => [a[0] + dr * i, a[1] + dc * i]);
+  };
+  const busca = w => { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]]) { const cs = [...w].map((_, i) => [r + dr * i, c + dc * i]); if (cs.every(([x, y], i) => x >= 0 && y >= 0 && x < N && y < N && SOPA[x][y] === w[i])) return cs; } };
+  const pinta = () => {
+    $$("#tablero .hallada").forEach(e => e.classList.remove("hallada"));
+    halladas.forEach(w => busca(w)?.forEach(([r, c]) => b(r, c).classList.add("hallada")));
+    $("#s-lista").innerHTML = SOPA_PALABRAS.map(w => `<li class="${halladas.has(w) ? "ya" : ""}">${w}${halladas.has(w) ? '<span class="solo-lector"> (encontrada)</span>' : ""}</li>`).join("");
+  };
+  let ini = null, arrastra = false;
+  const limpiaMarca = () => $$("#tablero .marca").forEach(e => e.classList.remove("marca"));
+  const prueba = cs => {
+    const t = cs.map(([r, c]) => SOPA[r][c]).join(""), w = SOPA_PALABRAS.find(p => (p === t || p === [...t].reverse().join("")) && !halladas.has(p));
+    const a = $("#s-aviso");
+    if (w) { halladas.add(w); guarda("sopa", [...halladas]); pinta(); a.className = "aviso ok"; a.textContent = halladas.size === SOPA_PALABRAS.length ? "¡Las 18! Upi dice que eres su ídolo." : `¡${w}! Llevas ${halladas.size} de ${SOPA_PALABRAS.length}.`; }
+    else if (cs.length > 1) { a.className = "aviso mal"; a.textContent = "Esa no es ninguna de la lista."; }
+  };
+  const pulsa = (r, c) => {
+    if (!ini) { ini = [r, c]; b(r, c).classList.add("inicio"); $("#s-aviso").className = "aviso"; $("#s-aviso").textContent = `Empiezas en la ${SOPA[r][c]}. Ahora pulsa la última letra.`; return; }
+    b(...ini).classList.remove("inicio");
+    const cs = linea(ini, [r, c]); ini = null;
+    if (cs) prueba(cs); else { $("#s-aviso").className = "aviso mal"; $("#s-aviso").textContent = "Las palabras van en línea recta: horizontal, vertical o en diagonal."; }
+  };
+  const celda = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t?.parentElement === T ? [+t.dataset.r, +t.dataset.c] : null; };
+  let desde = null;
+  T.addEventListener("pointerdown", e => { const x = celda(e); if (!x) return; desde = x; arrastra = false; });
+  T.addEventListener("pointermove", e => {
+    if (!desde) return; const x = celda(e); if (!x) return;
+    if (x[0] !== desde[0] || x[1] !== desde[1]) arrastra = true;
+    if (arrastra) { limpiaMarca(); linea(desde, x)?.forEach(([r, c]) => b(r, c).classList.add("marca")); }
+  });
+  addEventListener("pointerup", e => {
+    if (!desde) return; const x = celda(e) || desde;
+    if (arrastra) { limpiaMarca(); if (ini) { b(...ini).classList.remove("inicio"); ini = null; } const cs = linea(desde, x); if (cs) prueba(cs); }
+    else pulsa(...desde);
+    desde = null; arrastra = false;
+  });
+  T.addEventListener("click", e => { if (e.detail === 0 && e.target.dataset.r) pulsa(+e.target.dataset.r, +e.target.dataset.c); });
+  T.addEventListener("keydown", e => {
+    const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (!d || !e.target.dataset.r) return;
+    e.preventDefault(); const r = Math.min(N - 1, Math.max(0, +e.target.dataset.r + d[0])), c = Math.min(N - 1, Math.max(0, +e.target.dataset.c + d[1]));
+    e.target.tabIndex = -1; b(r, c).tabIndex = 0; b(r, c).focus();
+  });
+  $("#s-borrar").onclick = () => { halladas.clear(); guarda("sopa", []); pinta(); $("#s-aviso").textContent = ""; };
+  pinta();
+}
+
+/* ---------- Sudoku ---------- */
+{
+  const S = $("#sudo"), val = lee("sudoku", {});
+  let sel = null;
+  S.innerHTML = SUDOKU.flatMap((f, r) => [...f].map((v, c) => v === "_"
+    ? `<button data-i="${r * 9 + c}"><b>${val[r * 9 + c] || ""}</b><span class="solo-lector">, fila ${r + 1}, columna ${c + 1}</span></button>`
+    : `<button class="fija" data-i="${r * 9 + c}" aria-disabled="true"><b>${v}</b><span class="solo-lector">, fila ${r + 1}, columna ${c + 1}, fijo</span></button>`)).join("");
+  $("#teclado").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}" aria-label="Poner ${n}">${n}</button>`).join("") + `<button data-n="" aria-label="Borrar casilla">⌫</button>`;
+  const casilla = i => S.children[i];
+  const resalta = () => {
+    $$("#sudo .sel,#sudo .mismo").forEach(e => e.classList.remove("sel", "mismo"));
+    if (sel == null) return;
+    const v = casilla(sel).firstChild.textContent; casilla(sel).classList.add("sel");
+    if (v) [...S.children].forEach(e => e.firstChild.textContent === v && e !== casilla(sel) && e.classList.add("mismo"));
+  };
+  const pon = n => {
+    if (sel == null || casilla(sel).classList.contains("fija")) { $("#d-aviso").className = "aviso"; $("#d-aviso").textContent = "Primero elige una casilla vacía."; return; }
+    const e = casilla(sel); e.firstChild.textContent = n; e.classList.remove("mala");
+    n ? val[sel] = n : delete val[sel]; guarda("sudoku", val); resalta();
+    if ([...S.children].every((x, i) => x.firstChild.textContent === SUDOKU_SOL[Math.floor(i / 9)][i % 9])) { $("#d-aviso").className = "aviso ok"; $("#d-aviso").textContent = "¡Sudoku resuelto! Esto en un examen de Álgebra era un 10."; }
+  };
+  S.onclick = e => { const i = e.target.closest("button")?.dataset.i; if (i == null) return; sel = +i; resalta(); };
+  $("#teclado").onclick = e => { if (e.target.dataset.n != null) pon(e.target.dataset.n); };
+  S.addEventListener("keydown", e => {
+    if (sel == null) return;
+    if (/^[1-9]$/.test(e.key)) return pon(e.key);
+    if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") return pon("");
+    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 9, ArrowUp: -9 }[e.key];
+    if (d != null) { e.preventDefault(); const j = sel + d; if (j >= 0 && j < 81) { sel = j; casilla(j).focus(); resalta(); } }
+  });
+  S.addEventListener("focusin", e => { if (e.target.dataset.i != null) { sel = +e.target.dataset.i; resalta(); } });
+  $("#d-comprobar").onclick = () => {
+    let malas = 0, vacias = 0;
+    [...S.children].forEach((e, i) => { if (e.classList.contains("fija")) return; const ok = SUDOKU_SOL[Math.floor(i / 9)][i % 9]; const v = e.firstChild.textContent; if (!v) vacias++; else if (v !== ok) { malas++; e.classList.add("mala"); } });
+    const a = $("#d-aviso"); a.className = "aviso " + (malas ? "mal" : "ok");
+    a.textContent = malas ? `Hay ${malas} número${malas > 1 ? "s" : ""} mal: están tachados en rojo.` : vacias ? `Todo bien. Te quedan ${vacias} casillas.` : "¡Sudoku resuelto!";
+  };
+  $("#d-borrar").onclick = () => { for (const k in val) delete val[k]; guarda("sudoku", val); [...S.children].forEach(e => { if (!e.classList.contains("fija")) { e.firstChild.textContent = ""; e.classList.remove("mala"); } }); resalta(); $("#d-aviso").textContent = ""; };
+}
+
+/* ---------- Palabras del día ---------- */
+{
+  const COL = ["#2f4884", "#7c4218", "#1d6b45", "#b3202a", "#3f9d8f", "#7a1742", "#111318", "#8a9a2b"];
+  const hecho = lee("anagramas", {});
+  $("#anagramas").innerHTML = ANAGRAMAS.map(([des, sol, pista], i) => `
+    <div class="anagrama" data-i="${i}">
+      <p class="pistita">${pista}</p>
+      <div class="fichas" aria-hidden="true">${[...des].map((l, j) => `<button type="button" tabindex="-1" data-l="${l}" style="background:${COL[(i * 3 + j) % COL.length]};--g:${(j % 3 - 1) * 3}deg">${l}</button>`).join("")}</div>
+      <label for="ana-${i}">Escribe la palabra (${sol.length} letras), o toca las letras de arriba</label>
+      <div class="fila"><input id="ana-${i}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="${sol.length}" value="${hecho[i] || ""}"><button type="button" class="btn claro" data-borra>Borrar</button></div>
+      <p class="aviso" role="status"></p>
+    </div>`).join("");
+  $$(".anagrama").forEach(a => {
+    const i = +a.dataset.i, sol = ANAGRAMAS[i][1], input = a.querySelector("input"), av = a.querySelector(".aviso");
+    const repasa = () => {
+      const t = limpia(input.value).replace(/[^A-ZÑ]/g, ""); input.value = t; hecho[i] = t; guarda("anagramas", hecho);
+      const quedan = [...t]; a.querySelectorAll(".fichas button").forEach(b => { const k = quedan.indexOf(b.dataset.l); b.disabled = k >= 0; if (k >= 0) quedan.splice(k, 1); });
+      const ok = t === sol; a.classList.toggle("ok", ok);
+      av.className = "aviso " + (ok ? "ok" : t.length === sol.length ? "mal" : "");
+      av.textContent = ok ? "¡Correcto!" : t.length === sol.length ? "Casi... prueba otro orden." : "";
+    };
+    input.oninput = repasa;
+    a.querySelector(".fichas").onclick = e => { if (e.target.dataset.l && !e.target.disabled) { input.value += e.target.dataset.l; repasa(); } };
+    a.querySelector("[data-borra]").onclick = () => { input.value = input.value.slice(0, -1); repasa(); };
+    repasa();
+  });
+}
+
+/* ---------- Menú: marca la sección en la que estás ---------- */
+{
+  const enlaces = $$("nav a"), secs = enlaces.map(a => $(a.hash));
+  const mira = () => { const i = secs.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .35); enlaces.forEach((a, j) => j === Math.max(0, i) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+  addEventListener("scroll", mira, { passive: true }); mira();
+}
+}
+</script>
+</body>
+</html>

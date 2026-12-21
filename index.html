@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Extraordinaria, la revista de los estudiantes de la UPM</title>
+<meta name="description" content="La Extraordinaria es la revista de DAUPM: hecha por estudiantes de la UPM, para estudiantes de la UPM.">
+<link rel="icon" href="img/cafe-liso-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/cafe-liso-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/cafe-liso-180.png">
+<script>
+document.documentElement.classList.add("js");
+/* Recupera los ajustes de accesibilidad antes de pintar la página */
+try { for (const a of JSON.parse(localStorage.getItem("ajustes") || "[]")) document.documentElement.classList.add(a); } catch {}
+</script>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2);font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2);font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-bold.woff2);font-weight:700;font-display:swap}
+:root{--azul:#2f4884;--noche:#1d2f5c;--cielo:#3a6699;--kraft:#cdb189;--crema:#f6eee1;--tinta:#111318;--rojo:#b3202a;--sol:#fbc926;
+ --titular:Anton,Impact,sans-serif;--texto:Literata,Georgia,serif;--mano:Caveat,cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:#fff;color:var(--tinta);font:1.0625rem/1.65 var(--texto);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,dd,fieldset{margin:0}ul,ol,fieldset{padding:0;list-style:none;border:0}
+h2,h3,h4,.btn,nav,.tira{font-family:var(--titular);font-weight:400}
+h2{font-size:clamp(2.5rem,7vw,5rem);line-height:1.1;text-transform:uppercase;text-wrap:balance}
+h3{font-size:1.75rem;line-height:1.2}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 3px #fff,0 0 0 11px var(--sol)}
+[tabindex="-1"]:focus{outline:0;box-shadow:none}
+.w{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+.mano{font:700 1.75rem/1.2 var(--mano)}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:3.1rem;padding:.5rem 1.5rem;border:2px solid var(--tinta);border-radius:2.5rem;background:var(--azul);color:#fff;font-size:1.125rem;line-height:1.3;letter-spacing:.01em;text-decoration:none;cursor:pointer}
+@media(hover:hover){.btn:hover{background:var(--noche);text-decoration:underline}}
+.btn.claro{background:#fff;color:var(--tinta)}@media(hover:hover){.btn.claro:hover{background:var(--crema)}}
+.saltar{position:absolute;left:1rem;top:-6rem;z-index:40}.saltar:focus{top:.6rem}
+
+/* Cada sección es una página de la revista: tira arriba y número abajo */
+.pagina{position:relative;overflow-x:clip;padding-block:1.25rem 6.5rem}
+.tira{display:flex;align-items:center;margin-bottom:clamp(2rem,4vw,3.25rem);color:var(--azul);font-size:1rem}
+.tira span{border:2px solid var(--azul);border-radius:2rem;padding:.2rem 1.5rem;background:#fff}
+.tira i{flex:1;height:2px;background:var(--azul)}
+.tira span:last-child{background:var(--azul);color:#fff}
+.folio{position:absolute;bottom:1.5rem;left:max(1.25rem,50% - 570px);display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--azul);color:#fff}
+.pagina:nth-of-type(odd) .folio{left:auto;right:max(1.25rem,50% - 570px)}
+
+/* Letras recortadas */
+.recorte{display:inline-flex;flex-wrap:wrap;gap:.1em .35em;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1;text-transform:uppercase}
+.recorte b{display:inline-flex}
+.recorte i{display:grid;place-items:center;font-style:normal;font-weight:400;width:1.15em;height:1.3em;margin-right:-.04em}
+
+/* Ajustes de accesibilidad */
+.grande{font-size:125%}
+.sencilla{--titular:Atkinson,Verdana,sans-serif;--texto:Atkinson,Verdana,sans-serif;--mano:Atkinson,Verdana,sans-serif}
+.sencilla body{line-height:1.8;letter-spacing:.01em}
+.sencilla :is(h2,h3,h4,.btn,nav,.tira){font-weight:700}
+.sencilla h2{font-size:clamp(2.1rem,5vw,3.6rem);text-transform:none}
+.sencilla .mano{font-size:1.25rem;line-height:1.5}
+.contraste{--azul:#00205b;--noche:#000;--cielo:#00205b;--kraft:#fff;--crema:#fff;--tinta:#000;--rojo:#8a0010}
+.contraste .adorno{display:none!important}
+.contraste .papel{background:#fff!important;border:3px solid #000}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{nav,#taza,#test,.vale,.saltar{display:none!important}}
+</style>
+</head>
+<body>
+<a class="btn claro saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ═════════ MENÚ ═════════ -->
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff}
+nav .w{display:flex;align-items:center;padding-block:.6rem;position:relative}
+nav ul a,nav ul button{display:flex;align-items:center;gap:.4rem;border:0;background:none;font:inherit;line-height:1.65;text-decoration:none;white-space:nowrap;cursor:pointer;padding:.45rem .7rem;border-radius:2rem}
+nav .linea{flex:1;height:2px;background:#fff}
+#menu{display:flex;background:#fff;color:var(--tinta);border-radius:2rem;padding:.1rem .6rem}
+nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+@media(hover:hover){nav ul a:hover,nav ul button:hover{text-decoration:underline;text-decoration-thickness:3px}#ajustes summary:hover{background:#fff;color:var(--tinta)}}
+.pico{width:.8rem;height:.8rem;flex:none;transition:transform .2s}
+[aria-expanded=true]>.pico{transform:rotate(180deg)}
+.con-sub{position:relative}
+.sub-menu{position:absolute;left:-.6rem;top:100%;padding-top:.8rem;width:min(27rem,90vw)}
+.sub-menu[hidden]{display:none}
+.sub-menu ul{background:#fff;border:3px solid var(--tinta);padding:.5rem}
+.sub-menu a,.sub-menu .pronto{display:block;text-wrap:balance;white-space:normal;border-radius:.4rem;padding:.6rem .8rem;line-height:1.3}
+.sub-menu small{font:700 .95rem/1 var(--texto);color:var(--azul);white-space:nowrap;margin-left:.35rem}
+.sub-menu .pronto{color:#4b5160}
+.sub-menu li+li{border-top:1px solid #c9ced8}
+#abre-menu{display:none;align-items:center;gap:.5rem;border:2px solid #fff;border-radius:2rem;background:#fff;color:var(--tinta);padding:.42rem 1.2rem;cursor:pointer}
+#ajustes{position:relative}
+#ajustes summary{list-style:none;cursor:pointer;border:2px solid #fff;border-radius:2rem;padding:.42rem 1.2rem;white-space:nowrap}
+#ajustes summary::-webkit-details-marker{display:none}
+#ajustes[open] summary{background:#fff;color:var(--tinta)}
+#panel{position:absolute;z-index:2;left:0;top:calc(100% + .9rem);width:min(21rem,100vw - 2.5rem);background:#fff;color:var(--tinta);border:3px solid var(--tinta);padding:1.1rem 1.25rem;font:1rem/1.5 var(--texto)}
+#panel label{display:flex;align-items:center;gap:.8rem;min-height:2.9rem;cursor:pointer}
+#panel input{flex:none;width:1.5rem;height:1.5rem;accent-color:var(--azul)}
+/* Móvil: el menú se pliega detrás de un botón */
+@media(max-width:800px){
+ .js #abre-menu{display:flex}
+ nav .w{flex-wrap:wrap}
+ #menu{flex-direction:column;width:100%;border:3px solid var(--tinta);border-radius:.8rem;padding:.4rem;font-size:1.2rem;max-height:calc(100dvh - 5rem);overflow:auto}
+ .js #menu{position:absolute;left:0;top:calc(100% + .3rem)}
+ .js #menu:not(.abierto){display:none}
+ #menu>li+li{border-top:1px solid #c9ced8}
+ #menu>li>a,#menu>li>button{width:100%;min-height:3.2rem;border-radius:.4rem}
+ #menu>li>button{justify-content:space-between}
+ .sub-menu{position:static;width:auto;padding:0 0 .6rem .8rem}
+ .sub-menu ul{border:0;border-left:4px solid var(--azul);padding:0 0 0 .4rem;font-size:1.05rem}
+}
+.grande #menu{flex-shrink:1}
+@media(min-width:801px){.grande #menu{flex-wrap:wrap;justify-content:center}}
+</style>
+<nav aria-label="Principal"><div class="w">
+  <details id="ajustes"><summary>Accesibilidad</summary>
+    <fieldset id="panel"><legend class="solo-lector">Ajustes de lectura</legend>
+      <label><input type="checkbox" id="aj-grande" value="grande">Texto más grande</label>
+      <label><input type="checkbox" id="aj-sencilla" value="sencilla">Letra más fácil de leer</label>
+      <label><input type="checkbox" id="aj-contraste" value="contraste">Más contraste y sin adornos</label>
+    </fieldset></details>
+  <span class="linea"></span>
+  <button id="abre-menu" aria-expanded="false" aria-controls="menu">Menú <svg class="pico" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <ul id="menu"><li class="con-sub"><button id="abre-ediciones" aria-expanded="false" aria-controls="sub-ediciones">Ediciones <svg class="pico" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+      <div class="sub-menu" id="sub-ediciones" hidden><ul></ul></div></li>
+    <li><a href="#personajes">Moka y Upi</a></li><li><a href="#test">Test</a></li><li><a href="#participa">Participa</a></li><li><a href="#revista">La revista</a></li><li><a href="#nosotros">Nosotros</a></li></ul>
+</div></nav>
+
+<main id="contenido" tabindex="-1">
+<!-- ═════════ PORTADA ═════════ -->
+<style>
+#inicio{position:relative;overflow:hidden;background:#fff}
+.cintillo{background:var(--azul);color:#fff;font:400 clamp(1.15rem,2.6vw,1.9rem)/1.2 var(--titular);text-transform:uppercase;padding-block:.5rem 1.1rem}
+.cintillo .w{display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+.cintillo p+p{font-size:1.75em;line-height:1}
+.cabecera{position:relative;width:min(980px,100% - 2.5rem);margin:1.5rem auto 0}
+.cabecera h1 img:first-child{width:19%;margin-bottom:1.2%}.cabecera h1 img:last-child{width:100%}
+.lema{position:absolute;right:0;top:.3em;font-size:clamp(1.35rem,4.4vw,3rem);color:var(--azul)}
+.escena{position:relative;z-index:1;display:grid;grid-template-columns:1fr minmax(0,25rem) 1fr;gap:0 1.5rem;align-items:end;margin-top:1.2rem}
+.actor{display:flex;flex-direction:column;align-items:center}
+.actor button{border:0;padding:0;background:none;cursor:pointer}
+.actor button img{height:clamp(230px,44vh,400px);width:auto;object-fit:contain;object-position:50% 100%;margin-bottom:-12px;transform-origin:50% 100%}
+@media(hover:hover){.actor button:hover img{transform:rotate(-2deg)}}
+.actor.salta button img{animation:salta .45s}
+@keyframes salta{30%{transform:scale(1.04,.94)}60%{transform:translateY(-18px) scale(.98,1.03)}}
+.bocadillo{position:relative;display:grid;place-items:center;text-align:center;text-wrap:balance;min-height:7.4rem;width:min(20rem,100%);margin-bottom:1.6rem;padding:1.1rem 2.1rem;background:#fff;border:3px solid var(--tinta);border-radius:50%;font:700 1.4rem/1.15 var(--mano)}
+/* El pico es un dibujo aparte que tapa el borde justo donde se unen */
+.bocadillo::after{content:"";position:absolute;top:calc(100% - 1px);left:calc(50% - 17px);width:34px;height:27px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 27'%3E%3Cpath d='M3 0L25 24L29 0z' fill='%23fff'/%3E%3Cpath d='M2.5 1.5L25 24L29.5 1.5' fill='none' stroke='%23111318' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sencilla .bocadillo{font-size:1rem;line-height:1.35;border-radius:1.2rem}
+.presenta{align-self:center;text-align:center;background:url(img/papel-roto.webp) center/100% 100%;padding:2.6rem 2.2rem 2.4rem;margin-bottom:2.5rem}
+.presenta p{margin-bottom:1.2rem;font-size:1.125rem}
+#ya{max-width:19ch;margin-inline:auto;text-wrap:balance;font:400 clamp(1.55rem,3.1vw,2rem)/1.1 var(--titular);text-transform:uppercase;color:var(--azul)}
+.sencilla #ya{font-weight:700}
+.presenta .mano{font-size:1.45rem;line-height:1.15;margin-bottom:.7rem;color:var(--azul)}
+.reloj{display:flex;justify-content:center;gap:.4rem}
+.reloj span{display:flex;flex-direction:column;align-items:center;min-width:3.6rem;background:var(--azul);color:#fff;padding:.35rem .2rem .3rem;font-size:.8rem;line-height:1.2;rotate:var(--g,0deg)}
+.reloj span:nth-child(odd){--g:-2deg}.reloj span:nth-child(even){--g:1.5deg;background:var(--tinta)}
+.reloj b{font:400 2.1rem/1.05 var(--titular);font-variant-numeric:tabular-nums}
+.sencilla .reloj b{font-weight:700;font-size:1.8rem}
+.contraste .reloj span{rotate:0deg}
+.collage{position:absolute;inset:auto 0 0;height:min(64%,470px);background:linear-gradient(#e4e3e0 0 0) bottom/100% 34% no-repeat}
+.collage img{position:absolute;filter:grayscale(1) contrast(.95);opacity:.78}
+@media(max-width:900px){
+ .escena{grid-template-columns:1fr 1fr;gap:0 .75rem}.presenta{grid-column:1/-1;grid-row:1;margin:0 auto 1rem;max-width:27rem}
+ .actor button img{height:auto;max-height:42vh}.bocadillo{font-size:1.2rem;padding:.9rem .8rem;min-height:8.6rem;border-radius:2.4rem}
+}
+</style>
+<header id="inicio">
+  <div class="cintillo"><div class="w"><p>¿Qué está pasando<br>en la UPM?</p><p>Revista</p></div></div>
+  <div class="cabecera">
+    <h1><img src="img/titulo-la.png" alt="La" width="482" height="266"><img src="img/titulo-extraordinaria.png" alt="Extraordinaria" width="925" height="99"></h1>
+    <p class="lema mano">De estudiantes, para estudiantes</p>
+  </div>
+  <div class="collage adorno" aria-hidden="true">
+    <img src="img/edificios.webp" alt="" style="left:-1%;bottom:0;width:25%"><img src="img/nube.webp" alt="" style="left:17%;bottom:52%;width:17%"><img src="img/periodicos.webp" alt="" style="left:21%;bottom:-14%;width:25%"><img src="img/avion.webp" alt="" style="left:38%;bottom:68%;width:20%"><img src="img/casete.webp" alt="" style="left:42%;bottom:-8%;width:17%"><img src="img/libro.webp" alt="" style="left:56%;bottom:-4%;width:23%"><img src="img/estrellas.webp" alt="" style="left:62%;bottom:56%;width:11%"><img src="img/gramofono.webp" alt="" style="right:-1%;bottom:0;width:20%">
+  </div>
+  <div class="escena w">
+    <div class="actor"><p class="bocadillo" role="status" id="dato">¿Sabías que los pulpos tienen tres corazones?</p><button data-quien="upi" aria-label="Que Upi diga otra cosa"><img src="img/upi-mira-moka.webp" alt="" width="549" height="760"></button></div>
+    <div class="presenta papel"><div id="cuenta" hidden><p class="mano" id="cuenta-titulo">La próxima edición sale pronto</p><p class="reloj" role="timer" aria-live="off"><span><b data-u="d">0</b>días</span><span><b data-u="h">00</b>horas</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>seg</span></p><p class="solo-lector" id="cuenta-texto"></p></div><p id="ya" hidden></p><p id="presenta-texto">Novedades, normativa, cómics y pasatiempos de la uni, contados por estudiantes para estudiantes.</p><a class="btn" id="presenta-btn" href="#ediciones">Leer la revista</a></div>
+    <div class="actor"><p class="bocadillo" role="status">Háblame después del café.</p><button data-quien="moka" aria-label="Que Moka diga otra cosa"><img src="img/moka-sentada.webp" alt="" width="677" height="760"></button></div>
+  </div>
+</header>
+
+<!-- ═════════ EDICIONES ═════════ -->
+<style>
+.edicion{display:grid;grid-template-columns:minmax(0,370px) 1fr;gap:2rem 4rem;align-items:center;margin-top:3rem}
+.edicion+.edicion{margin-top:4rem;padding-top:3.5rem;border-top:3px solid var(--tinta)}
+.tapa{display:block;position:relative;aspect-ratio:786/1112;transform:rotate(-2deg);box-shadow:0 0 0 1px #0004,0 14px 22px -8px #0007;transition:transform .2s}
+.tapa::before{content:"";position:absolute;z-index:1;top:-1rem;left:50%;width:8rem;height:2.1rem;background:#efe3b8;opacity:.9;transform:translateX(-50%) rotate(3deg)}
+@media(hover:hover){a.tapa:hover{transform:rotate(0)}}
+a.tapa:active,.ficha:not(.vacia):active{transform:scale(.97)}.btn:active{transform:scale(.96)}
+.ficha{transition:transform .15s}
+.tapa img{width:100%;height:100%;object-fit:cover}
+.edicion h3{font-size:clamp(2rem,4.6vw,3.2rem);margin:.5rem 0 1rem;text-transform:uppercase;text-wrap:balance}
+.edicion .mano{color:var(--azul)}
+.edicion .desc{max-width:60ch}
+.dentro{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.6rem}
+.dentro li{padding:.4rem 1.1rem .45rem;font-size:1rem;background:url(img/papel-azul.webp) center/104% 112%}
+.dentro li:nth-child(4n+1){background-image:url(img/papel-crema.webp);transform:rotate(-1deg)}.dentro li:nth-child(4n+2){background-image:url(img/papel-rosa.webp)}.dentro li:nth-child(4n+3){background-image:url(img/papel-verde.webp);transform:rotate(1deg)}
+.edicion h4{font-size:1.25rem;margin-top:1.3rem}
+.aviso{margin-top:.8rem;font-size:.95rem}
+.sale{margin-top:1.2rem;padding:.8rem 1.1rem;background:var(--sol);max-width:36rem;rotate:-.6deg}
+.juega{display:flex;gap:1.2rem;align-items:center;margin-top:1.8rem;padding:1.2rem 1.4rem;background:#e8f6e4;border:3px dashed #2e6b3a;border-radius:.4rem;max-width:36rem}
+.juega img{width:5.5rem;flex:none}
+.juega h4{font-size:1.4rem;margin:0 0 .3rem}
+.juega p{margin-bottom:.8rem}
+@media(max-width:480px){.juega{flex-direction:column;align-items:flex-start}}
+.futura{grid-template-columns:minmax(0,170px) 1fr}
+.futura .tapa{box-shadow:none;border:3px dashed var(--azul);display:grid;place-items:center;font:400 6rem/1 var(--titular);color:var(--azul)}
+.futura h3{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+@media(max-width:760px){.edicion,.futura{grid-template-columns:1fr}.tapa{width:min(330px,92%)}.futura .tapa{width:130px}}
+</style>
+<section id="ediciones" class="pagina" aria-labelledby="t-ediciones"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Ediciones</span></div>
+  <h2 id="t-ediciones">Elige tu edición</h2>
+  <div class="sub"><p class="recorte">Quiosco</p><p class="mano">aquí se guardan todos los números</p></div>
+  <div id="lista"></div>
+</div><span class="folio" aria-hidden="true">1</span></section>
+
+<!-- ═════════ EMPRESAS ═════════ -->
+<style>
+#empresas{background:#dce7f0}
+.oferta{display:grid;grid-template-columns:7fr 5fr;gap:2.5rem 3.5rem;align-items:center;margin-top:2rem}
+.oferta>div>p{font-size:1.2rem;max-width:56ch}
+.oferta .mandos{margin-top:1.5rem}
+.precio{position:relative;background:var(--crema);padding:2.2rem 1.8rem 1.8rem;text-align:center;transform:rotate(1.5deg);box-shadow:0 10px 18px -8px #0007}
+.precio::before{content:"";position:absolute;top:-1rem;left:50%;width:7.5rem;height:2rem;background:#e9dcae;opacity:.94;transform:translateX(-50%) rotate(-3deg)}
+.precio strong{display:block;font:400 clamp(2.4rem,5.6vw,3.6rem)/1.1 var(--titular);margin:.2rem 0;color:var(--azul)}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;background:var(--azul);color:#fff;margin-top:3rem;padding:1.6rem 1.4rem;text-align:center}
+.cifras strong{display:block;font:400 clamp(1.9rem,4vw,2.9rem)/1.2 var(--titular)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem 2rem;counter-reset:p;margin-top:1.2rem}
+.pasos li{counter-increment:p;border-top:3px solid var(--tinta);padding-top:.9rem}
+.pasos strong{display:block;font:400 1.35rem/1.3 var(--titular)}
+.pasos strong::before{content:counter(p) ". "}
+#empresas h3{margin-top:3rem}
+.contraste #empresas{background:#fff}
+@media(max-width:860px){.oferta{grid-template-columns:1fr}.cifras,.pasos{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.pasos{grid-template-columns:1fr}.grande .cifras{grid-template-columns:1fr}}
+</style>
+<section id="empresas" class="pagina" aria-labelledby="t-empresas"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Empresas</span></div>
+  <h2 id="t-empresas">¿Eres una empresa?</h2>
+  <div class="sub"><p class="recorte">Patrocina</p><p class="mano">y te hacemos una página entera</p></div>
+  <div class="oferta">
+    <div><p>Nada de un anuncio frío. Nos envías lo que quieras contar a los estudiantes, lo diseñamos con el tono y el estilo de la revista y lo revisas antes de que se publique.</p>
+      <div class="mandos"><a class="btn" href="dossier/dossier-patrocinio.pdf" target="_blank" rel="noopener">Ver el dossier (PDF)<span class="solo-lector"> (se abre en otra pestaña)</span></a><a class="btn claro" href="mailto:da.comunicacion@upm.es">da.comunicacion@upm.es</a></div></div>
+    <p class="precio papel">Con nosotros podrás llegar a<strong>todas las escuelas</strong>de la UPM a la vez</p>
+  </div>
+  <ul class="cifras"><li><strong>40.000</strong>estudiantes en la UPM</li><li><strong>18</strong>delegaciones de centro que reparten la revista</li><li><strong>3.454</strong>seguidores en Instagram</li><li><strong>6.685</strong>seguidores en X</li></ul>
+  <h3>Cómo funciona</h3>
+  <ol class="pasos"><li><strong>Confirmas</strong>Nos dices que quieres participar.</li><li><strong>Nos cuentas</strong>Envías un documento con tu información.</li><li><strong>Diseñamos</strong>Preparamos tu página con nuestro estilo.</li><li><strong>Das el visto bueno</strong>La revisas y la publicamos.</li></ol>
+</div><span class="folio" aria-hidden="true">2</span></section>
+
+<!-- ═════════ PERSONAJES ═════════ -->
+<style>
+#personajes{background:var(--kraft)}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:1.1rem}
+#fichas{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 3rem;margin-top:3rem}
+.personaje{position:relative;background:var(--crema);padding:2.6rem 2rem 2rem;box-shadow:0 2px 0 #0003,0 10px 18px -8px #0006}
+.personaje::before{content:"";position:absolute;top:-1rem;left:50%;width:7.5rem;height:2rem;background:#e9dcae;opacity:.92;transform:translateX(-50%) rotate(-2deg)}
+.personaje h3{margin-bottom:1.2rem}
+.ficha{position:relative;display:block;width:100%;aspect-ratio:2480/3508;padding:0;border:3px solid var(--tinta);background:#fff;cursor:zoom-in}
+.ficha img{width:100%;height:100%;object-fit:contain}
+.vacia{cursor:default;background-image:linear-gradient(#d4e0ea 1px,#0000 1px),linear-gradient(90deg,#d4e0ea 1px,#0000 1px);background-size:28px 28px}
+.hueco{position:absolute;inset:1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;border:3px dashed var(--azul);padding:1rem}
+.hueco strong{font:400 1.7rem/1.2 var(--titular)}
+.hueco code{background:#d4e0ea;padding:.1rem .5rem;font-size:.95em}
+.personaje .mano{color:var(--noche);margin-block:1.3rem .9rem}
+.personaje h4{font-size:1.3rem;margin:1.3rem 0 .5rem}
+.curios li{padding-left:1.3rem;position:relative}
+.curios li+li{margin-top:.45rem}
+.curios li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;background:var(--rojo);transform:rotate(45deg)}
+.personaje details{margin-top:1.1rem}
+.personaje summary{cursor:pointer;font-weight:800;min-height:2.8rem;display:list-item;padding-block:.5rem;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){#fichas{grid-template-columns:1fr}.personaje{padding-inline:1.3rem}}
+.ver{margin-top:.8rem;font-weight:700}
+#fichas .completa h4{font:400 1.15rem/1.3 var(--titular);margin:1.2rem 0 .4rem}
+.sencilla #fichas .completa h4{font-weight:700}
+#lupa{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#111318;color:#fff;overflow:hidden}
+#lupa[open]{display:flex;flex-direction:column}
+#lupa[open] .visor{animation:abre .25s}
+@keyframes abre{from{transform:scale(.9);opacity:0}}
+#lupa .barra{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.6rem 1rem;background:var(--azul)}
+#lupa .barra p{flex:1;font:400 1.2rem/1.2 var(--titular)}
+#lupa .barra .btn{min-height:2.75rem;min-width:2.75rem;justify-content:center;padding:.2rem 1rem}
+#lupa .barra .btn:disabled{opacity:.5;cursor:default;text-decoration:none}
+#menos,#mas{font:700 1.7rem/1 Arial,sans-serif}
+#nivel{min-width:3.6rem;text-align:center;font-weight:700}
+.visor{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}
+.visor:focus-visible{outline-color:var(--sol);outline-offset:-4px;box-shadow:none}
+.visor img{flex:none;margin:auto;max-width:none;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.visor.cerca img{cursor:zoom-out}.visor.arrastra img{cursor:grabbing}
+@media(max-width:560px){#lupa .barra p{flex:1 0 100%}}
+</style>
+<section id="personajes" class="pagina" aria-labelledby="t-personajes"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Los protagonistas</span></div>
+  <h2 id="t-personajes">Moka y Upi</h2>
+  <div class="sub"><p class="recorte">Café y sol</p><p class="mano">si vives en Madrid sabrás que en invierno no hay nada mejor que un café en una terracita al sol</p></div>
+  <div id="fichas"></div>
+</div><span class="folio" aria-hidden="true">3</span></section>
+<dialog id="lupa" aria-labelledby="lupa-t"><div class="barra"><p id="lupa-t"></p>
+  <button class="btn claro" id="menos" aria-label="Alejar">−</button><span id="nivel" role="status"></span><button class="btn claro" id="mas" aria-label="Acercar">+</button><button class="btn claro" id="cerrar">Cerrar</button></div>
+  <div class="visor" tabindex="0" role="group" aria-label="Ficha. Pulsa para acercar; con las flechas te mueves"><img alt="" draggable="false"></div></dialog>
+
+<!-- ═════════ TEST ═════════ -->
+<style>
+#test{background:var(--crema)}
+#test h2 small{font-size:.58em;display:inline-block}
+#hoja{margin-top:2.2rem;min-height:30rem}
+.avance{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;font-weight:700}
+.avance progress{flex:1;height:1rem;appearance:none;border:2px solid var(--tinta);background:#fff}
+.avance progress::-webkit-progress-bar{background:#fff}.avance progress::-webkit-progress-value{background:var(--azul)}.avance progress::-moz-progress-bar{background:var(--azul)}
+#hoja legend{padding:0}
+#hoja h3{scroll-margin-top:5rem}
+#hoja legend h3{font-size:clamp(1.6rem,3.6vw,2.5rem);text-wrap:balance}
+.cuerda{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin:1.8rem 0 1.2rem;padding-top:1rem}
+/* Cada nota lleva su tramo de cuerda, de lado a lado, para que haya una por fila */
+.percha{position:relative;display:grid}
+.percha::before{content:"";position:absolute;z-index:-1;top:-.25rem;left:-100vw;right:-100vw;height:4px;background:#7c5b35}
+.nota{position:relative;display:flex;flex-direction:column;gap:.7rem;min-height:15rem;padding:2.6rem 1.35rem 1.4rem;cursor:pointer;background:center/100% 100%;font:700 1.5rem/1.15 var(--mano);transform-origin:50% 0}
+.sencilla .nota{font-size:1.05rem;line-height:1.45}
+.percha:nth-child(1) .nota{background-image:url(img/papel-azul.webp);transform:rotate(-1.6deg)}.percha:nth-child(2) .nota{background-image:url(img/papel-crema.webp);transform:rotate(1deg)}.percha:nth-child(3) .nota{background-image:url(img/papel-lila.webp);transform:rotate(-.6deg)}.percha:nth-child(4) .nota{background-image:url(img/papel-verde.webp);transform:rotate(1.8deg)}
+.nota::before{content:"";position:absolute;top:-.85rem;left:calc(50% - .5rem);width:1rem;height:2.6rem;background:#b98a54;border:2px solid #6f4c27;border-radius:3px}
+@media(hover:hover){.percha .nota:hover{transform:rotate(0)}}
+.nota:has(:checked){animation:cuelga .6s}
+@keyframes cuelga{0%{transform:rotate(0)}25%{transform:rotate(-4deg)}55%{transform:rotate(3deg)}80%{transform:rotate(-1.5deg)}}
+.nota input{flex:none;width:1.6rem;height:1.6rem;margin:0;accent-color:var(--azul)}
+.nota:has(:checked){outline:4px solid var(--azul);outline-offset:3px}
+.nota:has(:focus-visible){outline:4px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 11px var(--sol)}
+.nota input:focus-visible{outline:0;box-shadow:none}
+.replica{display:flex;align-items:center;gap:1.1rem;min-height:5.6rem}
+.replica img{width:6.2rem;height:5rem;object-fit:contain}
+.replica p{position:relative;background:#fff;border:3px solid var(--tinta);border-radius:1.4rem;padding:.6rem 1.2rem}
+.replica p::before{content:"";position:absolute;left:-.62rem;top:calc(50% - .5rem);width:1rem;height:1rem;background:#fff;border:solid var(--tinta);border-width:0 0 3px 3px;transform:rotate(45deg)}
+.fallo{min-height:1.7em;color:var(--rojo);font-weight:800}
+.mandos{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}
+.mandos .btn:disabled{opacity:.45;cursor:not-allowed;text-decoration:none}
+.acta{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:2rem 3.5rem;align-items:center;background:#fff;border:4px double var(--azul);outline:3px solid var(--azul);outline-offset:6px;padding:clamp(1.4rem,4vw,3rem)}
+.acta h3{font-size:clamp(2rem,5vw,3.4rem);text-transform:uppercase;margin:.3rem 0 .8rem;text-wrap:balance}
+.acta .mano{color:var(--azul)}
+.rasgos{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem 1rem;align-items:center;margin:1.4rem 0}
+.rasgos li{display:contents}
+.rasgos .barra{height:1.2rem;border:2px solid var(--tinta);background:#fff}.rasgos .barra i{display:block;height:100%;background:var(--sol)}
+.consejo{border-left:5px dotted var(--azul);padding-left:1.1rem;margin-bottom:1.5rem}
+@media(max-width:900px){.cuerda{grid-template-columns:1fr 1fr;row-gap:2rem}.nota{min-height:12rem}.acta{grid-template-columns:1fr}.acta>img{max-width:220px}}
+@media(max-width:460px){.cuerda{grid-template-columns:1fr;row-gap:1.6rem}.nota{flex-direction:row;align-items:center;min-height:6.5rem;padding:2.1rem 1.2rem 1.2rem}.rasgos{grid-template-columns:1fr auto}.rasgos .barra{grid-column:1/-1;grid-row:auto;order:1}.rasgos li{display:grid;grid-template-columns:1fr auto;grid-column:1/-1;gap:.2rem}.rasgos .barra{order:2}}
+</style>
+<section id="test" class="pagina" aria-labelledby="t-test"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Test</span></div>
+  <h2 id="t-test">Test <small>¿Eres más Moka o más Upi?</small></h2>
+  <div class="sub"><p class="recorte">Sin revisión</p><p class="mano">ocho preguntas, y Moka y Upi opinan de todo</p></div>
+  <form id="hoja" novalidate></form>
+</div><span class="folio" aria-hidden="true">4</span></section>
+
+<!-- ═════════ PARTICIPA ═════════ -->
+<style>
+.buzon{display:grid;grid-template-columns:minmax(0,270px) 1fr;gap:0 2.6rem;align-items:center;background:var(--cielo);color:#fff;margin-top:5.5rem;padding:2rem 2.6rem 2.4rem 1.6rem}
+.buzon .sobre{position:relative;margin-top:-5rem}
+.buzon .sobre img:last-child{position:absolute;left:18%;top:2%;width:64%}
+.buzon h3{font-size:clamp(1.8rem,4vw,2.7rem);text-transform:uppercase}
+.buzon p{margin:.6rem 0 1.2rem;max-width:56ch;font-size:1.125rem}
+.buzon+.buzon{grid-template-columns:1fr minmax(0,270px);padding:2rem 1.6rem 2.4rem 2.6rem}.buzon+.buzon .sobre{order:2}
+.corcho{margin-top:4.5rem;border:16px solid #d9b078;outline:2px solid #8b6233;background:#c99a6b url(img/corcho.jpg) 0 0/400px;padding:2.4rem 2rem 3rem}
+.corcho h3{width:max-content;max-width:100%;background:#fff;padding:.5rem 1.3rem;transform:rotate(-1deg);margin-bottom:2.6rem}
+.corcho ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.8rem}
+.corcho li{position:relative;background:#fffdf6;padding:2.2rem 1.4rem 1.6rem;box-shadow:0 8px 12px -6px #0008}
+.corcho li:nth-child(2){transform:rotate(1.2deg)}.corcho li:nth-child(odd){transform:rotate(-1deg)}
+.corcho li>img{position:absolute;width:3.4rem;top:-1.7rem;left:calc(50% - 1.7rem)}
+.corcho a{font-weight:800;display:inline-block;padding-block:.3rem}
+@media(max-width:760px){.buzon,.buzon+.buzon{grid-template-columns:1fr;padding:1.4rem 1.5rem 2rem}.buzon .sobre,.buzon+.buzon .sobre{order:0;width:190px;margin-bottom:1.2rem}.corcho{padding:1.6rem 1rem 2rem}.corcho ul{grid-template-columns:1fr}}
+</style>
+<section id="participa" class="pagina" aria-labelledby="t-participa"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Participa</span></div>
+  <h2 id="t-participa">Esta página podría ser tuya</h2>
+  <div class="buzon"><div class="sobre"><img class="adorno" src="img/sobre.webp" alt=""><img src="img/upi-diez.webp" alt=""></div><div><h3>Hazla con nosotros</h3><p>¿Te gusta dibujar, maquetar o escribir? Déjanos tu contacto y te escribimos para el próximo número. No hace falta experiencia.</p><a class="btn claro" href="https://forms.gle/RXgxVDG649kN6nb39" target="_blank" rel="noopener">Quiero participar<span class="solo-lector"> (se abre en otra pestaña)</span></a></div></div>
+  <div class="buzon"><div class="sobre"><img class="adorno" src="img/sobre.webp" alt=""><img src="img/moka-cafe.webp" alt=""></div><div><h3>Queremos saber tu opinión</h3><p>Cuéntanos qué te gustaría encontrar en el próximo número. Es anónimo y se tarda un minuto.</p><a class="btn claro" href="https://forms.gle/HjXRBF6VJ26nHAoGA" target="_blank" rel="noopener">Dar mi opinión<span class="solo-lector"> (se abre en otra pestaña)</span></a></div></div>
+  <div class="corcho papel"><h3>El tablón de Moka</h3><ul>
+    <li><img class="adorno" src="img/chincheta.webp" alt=""><a href="https://www.upm.es/gsfs/SFS49860" target="_blank" rel="noopener">Normativa de Evaluación de la UPM<span class="solo-lector"> (se abre en otra pestaña)</span></a><p>Lo que te pueden pedir en un examen y lo que no.</p></li>
+    <li><img class="adorno" src="img/chincheta.webp" alt=""><a href="https://www.instagram.com/p/Dc0p8UmjV_5/" target="_blank" rel="noopener">La normativa, resumida en Instagram<span class="solo-lector"> (se abre en otra pestaña)</span></a><p>Para cuando no hay tiempo de leerse la entera.</p></li>
+    <li><img class="adorno" src="img/chincheta.webp" alt=""><a href="https://www.upm.es/erasmus" target="_blank" rel="noopener">Erasmus en la UPM<span class="solo-lector"> (se abre en otra pestaña)</span></a><p>Un cuatri fuera con créditos que cuentan aquí.</p></li>
+  </ul></div>
+</div><span class="folio" aria-hidden="true">5</span></section>
+
+<!-- ═════════ LA REVISTA ═════════ -->
+<style>
+#revista .columnas{columns:3;column-gap:2.4rem}
+#revista .columnas p{break-inside:avoid}
+#revista .columnas p+p{margin-top:1em}
+#revista .columnas p:first-child::first-letter{float:left;font:400 4.6rem/.85 var(--titular);color:var(--rojo);padding:.5rem .6rem 0 0}
+.porque{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,4rem);margin-block:3rem}
+.porque p{color:var(--rojo);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.3;text-align:right}
+.porque img{width:clamp(70px,14vw,170px)}
+.vale{filter:drop-shadow(7px 8px 0 var(--azul));transform:rotate(-.7deg)}
+.vale.usado{animation:corta .45s}
+@keyframes corta{25%{transform:rotate(1.4deg) translateY(-5px)}60%{transform:rotate(-1.8deg)}}
+.vale>div{display:grid;grid-template-columns:1fr auto;background:var(--crema);color:var(--azul);-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 28px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 28px repeat-y;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 28px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 28px repeat-y}
+.vale .dice{padding:2rem 2.6rem;min-height:10.5rem}
+.vale h3{font-size:clamp(1.9rem,4.4vw,3rem);text-transform:uppercase}
+.vale p{margin-top:.5rem;color:var(--tinta)}
+.vale .corte{display:grid;place-items:center;border-left:5px dotted var(--azul);padding:1.5rem 2.4rem}
+@media(max-width:860px){#revista .columnas{columns:2}}
+@media(max-width:600px){#revista .columnas{columns:1}.porque img:last-child{display:none}.vale>div{grid-template-columns:1fr}.vale .dice{padding:1.8rem}.vale .corte{border:0;border-top:5px dotted var(--azul)}}
+</style>
+<section id="revista" class="pagina" aria-labelledby="t-revista"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>La revista</span></div>
+  <div class="columnas">
+    <p>A veces parece que la universidad y delega van por un lado, y el día a día de clase va por otro. Con esta revista queremos romper esa distancia.</p>
+    <p>Aquí bajamos a tierra las novedades, las dudas y las normativas que nos afectan a todos en la UPM, para contarlas de una forma clara, útil y divertida.</p>
+    <p>Y de paso te enseñamos el lado más humano de quienes estamos detrás. En delega somos todos estudiantes como tú, con entregas, exámenes y ojeras incluidas.</p>
+  </div>
+  <div class="porque"><img class="adorno" src="img/corazones.webp" alt=""><div><h2 id="t-revista">Y esto...<br>¿por qué?</h2><p>Por vosotros.</p></div><img class="adorno" src="img/estrella.webp" alt=""></div>
+  <div class="vale"><div>
+    <div class="dice"><h3>Vale para pasar un buen rato</h3><p id="plan" role="status">Canjéalo y te decimos qué hacer con los próximos diez minutos.</p></div>
+    <div class="corte"><button class="btn" id="canjear">Canjear</button></div>
+  </div></div>
+</div><span class="folio" aria-hidden="true">6</span></section>
+
+<!-- ═════════ NOSOTROS ═════════ -->
+<style>
+.orla{border:6px solid var(--azul);outline:3px solid var(--azul);outline-offset:-18px;background:#ffefe3;padding:3rem 2.2rem 2.6rem;text-align:center}
+.orla h2{color:var(--azul);font-size:clamp(2.1rem,6vw,4.4rem)}
+.orla .lema-orla{font:400 clamp(1.1rem,2.4vw,1.45rem)/1.4 var(--texto);margin-top:.3rem}
+#equipo{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem .8rem;margin-top:1.8rem}
+#equipo img{width:min(100%,9.5rem);margin:0 auto .3rem}
+#equipo li{font:700 1rem/1.3 var(--texto)}
+.contraste .orla{background:#fff}
+@media(max-width:860px){#equipo{grid-template-columns:repeat(3,1fr)}.orla{padding-inline:1.6rem}}
+@media(max-width:480px){#equipo{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section id="nosotros" class="pagina" aria-labelledby="t-nosotros"><div class="w">
+  <div class="tira" aria-hidden="true"><span>La Extraordinaria</span><i></i><span>Nosotros</span></div>
+  <div class="orla"><h2 id="t-nosotros">Promoción La Extraordinaria</h2><p class="lema-orla">Grado en Sacar La Extraordinaria a Tiempo</p><ul id="equipo"></ul></div>
+</div><span class="folio" aria-hidden="true">7</span></section>
+</main>
+
+<!-- ═════════ CRÉDITOS ═════════ -->
+<style>
+footer{padding-top:1.25rem}
+.daupm{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:center;padding-block:4rem}
+.daupm h3{font-size:clamp(1.9rem,4vw,2.7rem);text-transform:uppercase;margin-bottom:.7rem}
+.logos{display:flex;align-items:center;justify-content:flex-end;gap:1.5rem}
+.logos img:first-child{width:36%}.logos img:last-child{width:62%}
+.contra{height:3rem;background:var(--azul)}
+@media(max-width:800px){.daupm{grid-template-columns:1fr}.logos{justify-content:flex-start}}
+#taza{position:fixed;right:10px;bottom:10px;z-index:15;width:46px;height:58px;padding:0;border:0;background:none;cursor:pointer}
+#taza span{position:absolute;right:54px;bottom:10px;width:max-content;background:#fff;border:2px solid var(--tinta);padding:.25rem .8rem;font:700 1.3rem/1.2 var(--mano);visibility:hidden}
+.sencilla #taza span{font-size:1rem}
+#taza.fin span,#taza:focus-visible span{visibility:visible}@media(hover:hover){#taza:hover span{visibility:visible}}
+@media(max-width:1260px){#taza:not(.fin):not(:focus-visible){opacity:0;pointer-events:none}}
+</style>
+<footer>
+  <div class="w">
+    <div class="daupm"><div><h3>Una revista de DAUPM</h3><p>La hace la Delegación de Alumnos de la UPM: estudiantes que representan, acompañan y defienden a los estudiantes de todas las escuelas. Si algo de la uni no va bien, también puedes acudir a ella.</p></div>
+    <div class="logos"><img src="img/logo-ce-upm.png" alt="CE-UPM, Consejo de Estudiantes" width="920" height="794"><img src="img/logo-upm.png" alt="Universidad Politécnica de Madrid" width="1654" height="768"></div></div>
+  </div><div class="contra"></div>
+</footer>
+<style>
+@media(max-width:360px){.lema{font-size:1.1rem}.cintillo{font-size:.95rem}}
+/* Retoques para cuando se activan los ajustes de accesibilidad */
+.cintillo .w{flex-wrap:wrap}
+.vacia{display:grid}.grande .vacia{aspect-ratio:auto;min-height:20rem}.vacia .hueco{position:static;margin:1.2rem}
+.sencilla .lema{position:static;margin-top:.6rem;text-align:right}
+.contraste .buzon{margin-top:2rem}
+.contraste .buzon .sobre{margin-top:0}.contraste .buzon .sobre img:last-child{position:static;width:100%;max-width:200px}
+.contraste .vale{filter:none;transform:none}.contraste .vale>div{-webkit-mask:none;mask:none;border:3px solid #000}
+.contraste .corcho li{background:#fff;border:2px solid #000;box-shadow:none}
+@media(max-width:600px){
+ .grande .lema{position:static;margin-top:.6rem;text-align:right}
+ .grande .tira{display:none}.grande .pagina{padding-top:2.5rem}
+ .grande :is(h2,.orla h2,.buzon h3,.edicion h3,.acta h3){font-size:1.75rem}
+ .grande .orla{padding-inline:1.3rem}.grande #equipo{grid-template-columns:1fr}
+}
+</style>
+<button id="taza" aria-label="Volver arriba"><span aria-hidden="true">¿Otro café? Volver arriba</span><svg viewBox="0 0 58 74" width="100%" height="100%" aria-hidden="true"><clipPath id="vaso"><path d="M8 16h42l-5 54H13z"/></clipPath><path d="M8 16h42l-5 54H13z" fill="#fff"/><g clip-path="url(#vaso)"><rect id="cafe" x="0" y="16" width="58" height="60" fill="#5d3a26"/></g><path d="M8 16h42l-5 54H13z" fill="none" stroke="#111318" stroke-width="3" stroke-linejoin="round"/><path d="M4 8h50v9H4z" fill="#1f5066" stroke="#111318" stroke-width="3" stroke-linejoin="round"/></svg></button>
+<noscript><p style="padding:2rem">Para ver las fichas y el test hace falta JavaScript. La primera edición sale el 21 de diciembre a las 14:00.</p></noscript>
+
+<script src="js/ediciones.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════════
+   LO QUE PUEDES CAMBIAR SIN TOCAR NADA MÁS
+   ════════════════════════════════════════════════════════════════ */
+
+/* PERSONAJES: "ficha" es la imagen grande y "mini" la ligera que se ve en la página.
+   "texto" repite lo que pone en la imagen, para quien no pueda verla:
+   si cambias la ficha, cámbialo también. */
+const PERSONAJES = [
+  {
+    nombre: "Moka",
+    ficha: "fichas/moka.png", mini: "fichas/moka-mini.webp",
+    frase: "«La felicidad es un bulo de la UPM»",
+    resumen: "Estudia Arquitectura en 5.º factorial, duerme cuatro horas al día y lleva siempre una baraja encima. Es la mentora de Upi.",
+    texto: {
+      "Datos": ["Cumpleaños: 31 de octubre, escorpio", "23 años, she/her, de Madrid", "Estudia Arquitectura", "Color favorito: lila", "Personalidad: ISTJ-T, la Logista"],
+      "Curiosidades": ["Duerme de media 4 horas al día.", "Intentó hacerse vegetariana, pero no lo consiguió.", "Estudiante de 5.º factorial: sabe lo que es una 4.ª matrícula.", "En su primer año solo aprobó cafetería.", "Sin café dos días, colapsa antes que una maqueta mal encolada.", "Tiene más cúter que sentido común.", "En el mus miente mejor que en una entrega de proyectos.", "Solo ve el sol al salir de las entregas a las 7:00.", "Se despierta de la siesta creyendo que es jueves (es martes)."],
+      "Le gusta": ["El café (adicción)", "El mus y los faroles", "Linkin Park", "Siestas de 12 minutos encima de una lámina", "Ver el vaso medio vacío", "Tenerlo todo planificado"],
+      "No soporta": ["Que alguien se quede aislado", "Que la gente no se comunique bien", "Los grupos en los que solo trabaja uno", "Que AutoCAD se cierre sin guardar"],
+      "Rasgos personales, de 0 a 5": ["Cafeína: 5, ¡máx!", "Faroles al mus: 5, histórico", "Manejo del cúter: 5", "Aguante: 4", "Mentoría: 4", "Batería social: 1 y medio", "Créditos aprobados: 2", "Horas de sueño: 1", "Suerte con AutoCAD: casi 0"],
+      "Carácter": ["Muy pesimista, realista y veterana", "Introvertida, práctica, lógica, planificadora y de ciudad"],
+      "Estilo universitario": ["Destaca en planificación, experiencia y aguante", "Flojea en improvisación, fiesta y equipo"],
+      "Top artistas": ["Linkin Park (top 0,1 %, 28.000 minutos)", "Evanescence", "System of a Down", "Deftones", "Los Suaves (por Upi)"],
+      "En su mochila": ["Portátil", "Cargadores", "Una baraja, siempre", "Libreta", "Restos de un bocadillo"]
+    }
+  },
+  {
+    nombre: "Upi",
+    ficha: "fichas/upi.png", mini: "fichas/upi-mini.webp",
+    frase: "«Mañana llego fresco a Cálculo»",
+    resumen: "Viene de La Rioja a estudiar Ingeniería Industrial, es delegado de clase y tiene la ilusión intacta. Moka lo tutoriza como puede.",
+    texto: {
+      "Datos": ["Cumpleaños: 5 de mayo, tauro", "18 años, he/him, de La Rioja", "Estudia Ingeniería Industrial", "Color favorito: azul", "Personalidad: ENFP-A, el Activista"],
+      "Curiosidades": ["Muy de pueblo: sigue comparándolo todo con el suyo.", "Salió elegido delegado por ser el más optimista.", "Manda correos con un entusiasmo envidiable.", "Cree que el tiempo es infinito.", "Es el alma de cualquier previa.", "Su frase en las verbenas: «No se saben una de Los Suaves».", "En rugby, su filosofía es correr hacia delante y placar con fe.", "Suelta datos curiosos de YouTube en las tutorías con Moka.", "Tiene la ilusión intacta y es feliz."],
+      "Le gusta": ["Salir de fiesta hasta las 6:00", "Los Suaves", "Vídeos de «100 curiosidades que no sabías»", "El vino de La Rioja", "El tercer tiempo", "El color azul"],
+      "No soporta": ["Que alguien se quede solo en un plan", "Que la gente no hable las cosas", "Los malos rollos en clase", "Que nadie salude en el portal"],
+      "Rasgos personales, de 0 a 5": ["Ilusión: 5, ¡máx!", "Energía: 5, infinita", "Don de gentes: 5", "Datos curiosos: 5", "Ganas en rugby: 5", "Reglas del rugby: 1 y medio", "Horas de sueño: 1 y medio", "Gestión del tiempo: medio", "Burocracia: casi 0"],
+      "Carácter": ["Muy optimista, extrovertido, improvisador, de pueblo y novato", "Imaginativo, impulsivo y soñador"],
+      "Estilo universitario": ["Destaca en improvisación, fiesta, equipo, liderazgo y aguante", "Flojea en planificación, estudio y experiencia"],
+      "Top artistas": ["Los Suaves («Dolores se llamaba Lola»)", "Extremoduro", "Barricada", "Platero y Tú", "Marea"],
+      "Su semana de 230 horas": ["Clases", "Entrenar al rugby", "Otras 2 asociaciones", "Ser delegado", "Salir el jueves"]
+    }
+  }
+];
+
+/* Dato que suelta Upi al entrar en la página. Sale uno distinto cada vez y no
+   se repite ninguno hasta que han salido todos. Mejor de menos de 80 letras. */
+const DATOS = ["¿Sabías que los pulpos tienen tres corazones?", "¡Un día en Venus dura más que un año en Venus!", "Los wombats hacen la caca en forma de cubo. ¡De cubo!", "Los plátanos son bayas. ¡Y las fresas no!", "Los flamencos nacen grises. ¡Como Moka!", "La Torre Eiffel crece unos centímetros en verano.", "Las nutrias se cogen de la pata para dormir.", "¡Hay más árboles en la Tierra que estrellas en la Vía Láctea!", "El animal nacional de Escocia es el unicornio. ¡En serio!", "Los tiburones llevan aquí más tiempo que los árboles.", "Cleopatra vivió más cerca del viaje a la Luna que de la Gran Pirámide.", "En Oxford ya había clases antes de que existieran los aztecas.", "Los koalas tienen huellas dactilares casi como las nuestras.", "Australia es más ancha que la Luna.", "Un rayo está más caliente que la superficie del Sol. ¡Y yo soy un sol!", "La miel bien cerrada casi no caduca.", "Las vacas tienen mejores amigas.", "Los caballitos de mar: el que se queda embarazado es él.", "En 1947 encontraron una polilla dentro de un ordenador. ¡Un bug de verdad!", "Con 23 personas en clase, lo más probable es que dos cumplan años a la vez.", "Al olor a lluvia se le llama petricor.", "¿Te has fijado? En el escudo de la UPM sale un sol. ¡Como yo!", "Si barajas bien las cartas, ese orden seguro que no ha salido nunca.", "El corazón de una ballena azul pesa más que tú y yo juntos."];
+
+/* Frases que dicen en la portada al pulsar sobre ellos */
+const FRASES = {
+  upi: ["¡Buah, la gente de aquí es increíble!", "En mi pueblo se saluda en el ascensor.", "Me he apuntado a tres asociaciones. ¡Una es de rugby!", "¿Dormir? Mañana a las 8:30 llego fresco a Cálculo.", "¡No se saben una de Los Suaves!", "He mandado un correo a secretaría. ¡Seguro que contestan hoy!"],
+  moka: ["La felicidad es un bulo de la UPM.", "¿Cuándo acabo la carrera? Siguiente pregunta.", "He dormido cuatro horas. Un lujo.", "¿Un mus? Tengo pares. O no.", "Se me ha cerrado el AutoCAD. Sin guardar.", "Yo me voy a por otro café."]
+};
+
+const PLANES = ["Empieza por el cómic: son dos páginas y salen Moka y Upi.", "Juega al bingo de exámenes. Si cantas línea, léete la normativa.", "Busca tu escuela en el mapa de la UPM y oféndete un poquito.", "Ve directo a los pasatiempos. Cuenta como estudiar si lo dices con seguridad.", "Baja al test y averigua si eres más Moka o más Upi.", "Cierra la pantalla y baja a la cafetería con alguien. También vale."];
+
+/* TEST. Cada respuesta lleva: el texto, un número (0 es Upi puro y 3 es Moka
+   pura), y lo que contestan Moka o Upi al elegirla. "rasgo" dice qué barra del
+   resultado mide la pregunta: cafeina, ilusion o calle. */
+const PREGUNTAS = [
+  { rasgo: "cafeina", texto: "Son las 8:30 y toca Cálculo. ¿Con qué entras por la puerta?", opciones: [
+    ["Un café que ha sido cena y ahora es desayuno", 3, "Moka", "Esa es mi pirámide alimentaria."],
+    ["Media napolitana, por si alguien quiere", 1, "Upi", "¡Yo quiero! ¿Nos sentamos juntos?"],
+    ["La bolsa de deporte, que luego hay entreno", 0, "Upi", "¡Nos vemos en el campo! ¿Tú te sabes las reglas?"],
+    ["¿A las 8:30? No esperes que aparezca", 2, "Moka", "Te guardo sitio en la cafetería."]] },
+  { rasgo: "ilusion", texto: "Trabajo en grupo con gente que no conoces.", opciones: [
+    ["Creo el grupo de WhatsApp y le pongo nombre, foto y tres stickers", 0, "Upi", "¿Puedo ser administrador?"],
+    ["Reparto tareas en un Excel con colores", 2, "Moka", "Por fin alguien que sabe lo que es una fecha."],
+    ["«¡Me pido la portada!»", 1, "Moka", "Cada grupo tiene uno. Siempre."],
+    ["Lo hago todo yo, de noche y en silencio", 3, "Moka", "Llevo cinco años así. No lo recomiendo."]] },
+  { rasgo: "calle", texto: "La máquina del pasillo se traga tu euro.", opciones: [
+    ["Golpe seco en el lateral. Cae el mío y otro de regalo", 3, "Moka", "Técnica de quinto factorial."],
+    ["Escribo un correo precioso al servicio de mantenimiento", 0, "Upi", "Yo les mandé uno en octubre. ¡Seguro que están en ello!"],
+    ["Meto otro euro para empujar al primero", 1, "Upi", "¡Es física!"],
+    ["Pego un pósit: «No os fieis de ella»", 2, "Moka", "Servicio público. Gracias."]] },
+  { rasgo: "ilusion", texto: "Te conceden un superpoder universitario.", opciones: [
+    ["Que AutoCAD se guarde solo", 3, "Moka", "Eso no es un poder, es un milagro."],
+    ["Semanas de 230 horas", 0, "Upi", "¡Espera! ¿La tuya no las tiene?"],
+    ["Saber qué cae, pero solo en la pregunta 3", 1, "Upi", "¡Con eso ya sacas 2 puntos!"],
+    ["Teletransportarme entre campus", 2, "Moka", "Para llegar tarde a más sitios."]] },
+  { rasgo: "cafeina", texto: "Tres de la madrugada de un jueves. ¿Dónde estás?", opciones: [
+    ["Viendo a un señor restaurar una alfombra en YouTube", 2, "Upi", "¿Sabías que las alfombras tienen nudos por centímetro?"],
+    ["En la cama desde las once, como un reloj", 1, "Moka", "¿Y eso cómo se hace? Pregunto en serio."],
+    ["Acabando la entrega de las 23:59. La de ayer", 3, "Moka", "Si no has dormido, sigue siendo ayer."],
+    ["Tomando algo con gente que he conocido a las dos", 0, "Upi", "¡Son ya como de la familia!"]] },
+  { rasgo: "calle", texto: "En la cafetería falta uno para el mus.", opciones: [
+    ["¿Eso es como el chinchón?", 1, "Moka", "Siéntate. Esto va para largo."],
+    ["¿Con señas...? ¿Con la real...?", 3, "Moka", "Por fin alguien que hace las preguntas correctas."],
+    ["¡Órdago! Todavía no me han dado las cartas", 0, "Upi", "¡Eso es confianza! ¿Qué es un órdago?"],
+    ["No juego, pero comento cada jugada", 2, "Moka", "De esos hay uno por mesa."]] },
+  { rasgo: "ilusion", texto: "Se sube alguien al ascensor contigo.", opciones: [
+    ["Un «buenos días» es lo mínimo", 0, "Upi", "¡Eso digo yo! En mi pueblo hasta preguntas por la familia."],
+    ["Hago como que miro el móvil", 1, "Upi", "¡Yo te saludo igual!"],
+    ["¡Prefiero ir por las escaleras!", 3, "Moka", "Cuatro plantas sin hablar con nadie. Merece la pena."],
+    ["De tanto mirar al suelo me equivoco de planta", 2, "Moka", "Me sé de memoria el suelo de toda la escuela."]] },
+  { rasgo: "calle", texto: "Metes la mano hasta el fondo de la mochila y sale...", opciones: [
+    ["Siete bolis. No pinta ninguno", 2, "Moka", "Se guardan igual. Es la norma."],
+    ["Una botella de Rioja, por si surge", 0, "Upi", "¡Siempre surge!"],
+    ["Algo que un día fue un bocadillo", 3, "Moka", "No lo mires a los ojos."],
+    ["Apuntes pasados a limpio con títulos de colores", 1, "Moka", "Fotocópiamelos. Es por un amigo."]] }
+];
+
+/* De menos a más Moka. "hasta" es la puntuación máxima (de 0 a 24). */
+const RESULTADOS = [
+  { hasta: 4, nombre: "Upi en estado puro", img: "upi-diez", texto: "Tienes la ilusión intacta y una agenda de 230 horas semanales. Saludas en los ascensores de Madrid y crees que te van a contestar.", consejo: "No cambies. Pero búscate a una Moka antes de tu primera revisión." },
+  { hasta: 9, nombre: "Upi con la primera ojera", img: "upi-atenta", texto: "Sigues apuntándote a todo, aunque ya sabes que una tutoría se pide con tiempo. Algo has visto, y te hizo levantar una ceja.", consejo: "Duerme un día de estos. Las asociaciones seguirán ahí el martes." },
+  { hasta: 14, nombre: "Tutoría compartida", img: "juntos-leyendo", texto: "Mitad sol, mitad mapache. Llegas a clase con sueño, pero llegas, y lo mismo sacas un dato curioso que un artículo de la normativa.", consejo: "Eres la persona que hace falta en todos los trabajos en grupo. Elige bien el grupo." },
+  { hasta: 19, nombre: "Moka en prácticas", img: "moka-mesa", texto: "Sabes dónde está cada enchufe y cuál de las máquinas de café es la buena. Todavía te ríes, pero con cansancio.", consejo: "Adopta a un Upi. Te hará salir de casa un jueves." },
+  { hasta: 24, nombre: "Moka de quinto factorial", img: "moka-cafe", texto: "La felicidad es un bulo, el vaso está medio vacío y el café también. Nadie te gana al mus ni a aplazar una entrega.", consejo: "Doce minutos encima de una lámina no son una siesta. Vete a la cama." }
+];
+const RASGOS = { cafeina: "Cafeína en sangre", ilusion: "Ilusión intacta", calle: "Modo supervivencia" };
+
+/* EQUIPO: nombre y foto (en la carpeta equipo). Si "foto" está vacía, sale solo el nombre. */
+const EQUIPO = [["Sofía San Martín", "sofia"], ["Gabriela Ruiz", "gabriela"], ["Lorena Peñas", "lorena"], ["María Moronta", "maria"], ["Daniel Jiménez", "daniel"], ["Tania González", "tania"], ["Augusto Fernández", "augusto"], ["Samuel Rivas", "samuel"], ["Marta Lozano", "marta"], ["Alejandro Gallego", "alejandro"], ["Álvaro Herrero", "alvaro"], ["Ada Bañuls", "ada"]]
+  .map(([nombre, foto]) => ({ nombre, foto: foto && `equipo/${foto}.webp` }));
+
+/* ═══════════════ A partir de aquí, el funcionamiento ═══════════════ */
+{
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s), raiz = document.documentElement;
+
+/* Títulos de letras recortadas: el lector de pantalla lee la frase normal */
+const LETRAS = [["#8a9a2b", "#fff", "Literata", 800], ["#3f9d8f", "#111", "Anton", 400], ["#f2cf5b", "#111", "Georgia", 700], ["#111318", "#fff", "Anton", 400], ["#f58a76", "#111", "Literata", 500], ["#7c4218", "#f6eee1", "Georgia", 700], ["#f3cfe0", "#7a1742", "Anton", 400], ["#2f4884", "#f2cf5b", "Literata", 800], ["#1d6b45", "#fff", "Georgia", 400]];
+const recorta = t => {
+  let k = t.length;
+  return `<span class="solo-lector">${t}</span>` + t.split(" ").map(p => `<b aria-hidden="true">${[...p].map(c => {
+    const [f, l, tipo, peso] = LETRAS[k = (k * 4 + 5) % LETRAS.length === k ? (k + 2) % 9 : (k + 4) % 9], a = k % 4 * 3, b = k % 3 * 4;
+    return `<i style="background:${f};color:${l};font-family:${tipo},serif;font-weight:${peso};transform:rotate(${k % 5 * 2 - 4}deg) translateY(${k % 3 * 2 - 2}px);clip-path:polygon(${a}% ${b}%,${100 - b}% 0,100% ${100 - a}%,${b}% 100%)">${c}</i>`;
+  }).join("")}</b>`).join("");
+};
+$$(".recorte").forEach(e => e.innerHTML = recorta(e.textContent));
+
+/* Ajustes de accesibilidad */
+if (matchMedia("(prefers-contrast: more)").matches && !raiz.classList.contains("contraste")) try { if (!localStorage.getItem("ajustes")) raiz.classList.add("contraste"); } catch { raiz.classList.add("contraste"); }
+$$("#panel input").forEach(c => {
+  c.checked = raiz.classList.contains(c.value);
+  c.onchange = () => {
+    raiz.classList.toggle(c.value, c.checked);
+    try { localStorage.setItem("ajustes", JSON.stringify([...$$("#panel input:checked")].map(x => x.value))); } catch {}
+  };
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#ajustes").open) { $("#ajustes").open = false; $("#ajustes summary").focus(); } });
+addEventListener("click", e => { if (!e.target.closest("#ajustes")) $("#ajustes").open = false; });
+
+/* Personajes */
+const lista = l => `<ul class="curios">${l.map(x => `<li>${x}</li>`).join("")}</ul>`;
+$("#fichas").innerHTML = PERSONAJES.map((p, i) => `
+  <article class="personaje papel">
+    <h3 class="recorte">${recorta(p.nombre)}</h3>
+    <button class="ficha" data-i="${i}" aria-label="Ampliar la ficha de ${p.nombre}"><img src="${p.mini || p.ficha}" alt="" width="2480" height="3508"></button>
+    <p class="ver" aria-hidden="true">Pulsa la ficha para verla en grande.</p>
+    <p class="mano">${p.frase}</p>
+    <p>${p.resumen}</p>
+    <details><summary>Leer la ficha de ${p.nombre} en texto</summary><div class="completa">${Object.entries(p.texto).map(([t, l]) => `<h4>${t}</h4>${lista(l)}`).join("")}</div></details>
+  </article>`).join("");
+$$(".ficha").forEach(b => {
+  const p = PERSONAJES[b.dataset.i], img = b.firstElementChild;
+  const vacia = () => {
+    const d = document.createElement("div"); d.className = "ficha vacia";
+    d.innerHTML = `<div class="hueco"><strong>Aquí va la ficha de ${p.nombre}</strong><span>Guárdala como <code>${p.ficha}</code></span><span>Vertical, tamaño A4 (2480 × 3508 px)</span></div>`;
+    b.replaceWith(d);
+  };
+  if (img.complete && !img.naturalWidth) vacia(); else img.onerror = vacia;
+  b.onclick = () => abre(p);
+});
+
+/* Ficha en grande: pulsar acerca o aleja, arrastrar mueve */
+const lupa = $("#lupa"), visor = $(".visor"), foto = $(".visor img"), PASOS = [1, 1.6, 2.5, 4];
+let paso = 0, ajuste = 300;
+const zoom = (nuevo, x = visor.clientWidth / 2, y = visor.clientHeight / 2) => {
+  const a = foto.getBoundingClientRect(), v = visor.getBoundingClientRect();
+  const fx = Math.min(1, Math.max(0, (v.left + x - a.left) / a.width)), fy = Math.min(1, Math.max(0, (v.top + y - a.top) / a.height));
+  paso = Math.min(PASOS.length - 1, Math.max(0, nuevo));
+  foto.style.width = ajuste * PASOS[paso] + "px";
+  const b = foto.getBoundingClientRect();
+  visor.scrollLeft += b.left - v.left + fx * b.width - x; visor.scrollTop += b.top - v.top + fy * b.height - y;
+  visor.classList.toggle("cerca", paso > 0);
+  $("#nivel").textContent = Math.round(PASOS[paso] * 100) + " %";
+  $("#menos").disabled = !paso; $("#mas").disabled = paso === PASOS.length - 1;
+};
+const encaja = () => { ajuste = Math.min(visor.clientWidth - 16, (visor.clientHeight - 16) * foto.naturalWidth / foto.naturalHeight || 300); zoom(paso); };
+const abre = p => {
+  $("#lupa-t").textContent = "Ficha de " + p.nombre;
+  foto.alt = `Ficha de ${p.nombre}. Su contenido está en texto en la página.`;
+  paso = 0; foto.onload = encaja; foto.src = p.ficha;
+  lupa.showModal(); document.body.style.overflow = "hidden";
+  if (foto.complete && foto.naturalWidth) encaja();
+  visor.focus();
+};
+lupa.onclose = () => { document.body.style.overflow = ""; };
+$("#cerrar").onclick = () => lupa.close();
+$("#mas").onclick = () => { zoom(paso + 1); if ($("#mas").disabled) $("#menos").focus(); };
+$("#menos").onclick = () => { zoom(paso - 1); if ($("#menos").disabled) $("#mas").focus(); };
+lupa.onkeydown = e => { if (e.key === "+") zoom(paso + 1); if (e.key === "-") zoom(paso - 1); if (e.target === visor && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); zoom(paso ? 0 : 2); } };
+let tira = null, movido = false;
+visor.onpointerdown = e => { movido = false; if (e.pointerType === "mouse" && e.button === 0) tira = [e.clientX, e.clientY, visor.scrollLeft, visor.scrollTop]; };
+addEventListener("pointermove", e => {
+  if (!tira) return;
+  const dx = e.clientX - tira[0], dy = e.clientY - tira[1];
+  if (Math.abs(dx) + Math.abs(dy) > 6) { movido = true; visor.classList.add("arrastra"); }
+  if (movido) { visor.scrollLeft = tira[2] - dx; visor.scrollTop = tira[3] - dy; }
+});
+addEventListener("pointerup", () => { tira = null; visor.classList.remove("arrastra"); });
+foto.onclick = e => { if (movido) return; const v = visor.getBoundingClientRect(); zoom(paso ? 0 : 2, e.clientX - v.left, e.clientY - v.top); };
+addEventListener("resize", () => { if (lupa.open) encaja(); });
+
+/* Ediciones */
+const bMenu = $("#abre-menu"), menu = $("#menu"), bEd = $("#abre-ediciones"), subEd = $("#sub-ediciones"), grupo = bEd.parentElement;
+const ORDINAL = ["", "primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava", "novena", "décima"];
+const fechaLarga = iso => new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "long" }).format(new Date(iso)) + " a las " + new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+const fechaCorta = iso => new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "numeric" }).format(new Date(iso)) + " a las " + new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+const fuera = e => e.sale && Date.now() < Date.parse(e.sale);
+const pintaEdiciones = () => {
+$("#lista").innerHTML = EDICIONES.map(e => {
+  const pronto = fuera(e), hay = !!e.enlace && !pronto, ir = `href="lector.html?n=${e.numero}"`;
+  const tapa = e.portada ? `<img src="${e.portada}" alt="${e.textoPortada || `Portada de la edición ${e.numero}`}">` : e.numero;
+  return `<article class="edicion ${e.enlace ? "" : "futura"}">
+    ${hay ? `<a class="tapa" ${ir} tabindex="-1" aria-hidden="true">${tapa}</a>` : `<div class="tapa" aria-hidden="true">${tapa}</div>`}
+    <div><p class="mano">${e.enlace ? `Edición ${e.numero}, ${e.fecha.toLowerCase()}` : e.fecha}</p><h3>${e.titulo}</h3><p class="desc">${e.descripcion}</p>
+    ${e.dentro.length ? `<h4>Dentro encontrarás</h4><ul class="dentro">${e.dentro.map(d => `<li class="papel">${d}</li>`).join("")}</ul>` : ""}
+    ${hay ? `<a class="btn" ${ir}>Leer la edición ${e.numero}</a><p class="aviso">Se lee aquí mismo, en la web. ¿Prefieres el PDF? <a href="${e.enlace}" download>Descárgalo${e.tamano ? ` (${e.tamano})` : ""}</a>.</p>` : ""}
+    ${pronto ? `<p class="sale"><strong>Sale el ${fechaLarga(e.sale)}.</strong> Hasta entonces, ni Moka la ha visto entera.</p>` : ""}
+    ${e.pasatiempos && !pronto ? `<div class="juega"><img src="img/upi-atenta.webp" alt=""><div><h4>Pasatiempos online</h4><p>El crucigrama, la sopa de letras, el sudoku y las palabras del día.</p><a class="btn claro" href="${e.pasatiempos}">Hacer los pasatiempos</a></div></div>` : ""}</div>
+  </article>`;
+}).join("");
+/* Menú: las ediciones salen al pasar el ratón; en móvil o teclado, al pulsar */
+subEd.firstElementChild.innerHTML = EDICIONES.map(e => e.enlace && !fuera(e)
+  ? `<li><a href="lector.html?n=${e.numero}">Edición ${e.numero}: ${e.titulo} <small>${e.corta}</small></a></li>`
+  : `<li><span class="pronto">Edición ${e.numero}: ${e.sale && fuera(e) ? "sale el " + fechaCorta(e.sale) : "próximamente"}</span></li>`).join("") + `<li><a href="#ediciones">Ver todas con su descripción</a></li>`;
+};
+pintaEdiciones();
+
+/* Confeti: cada vez que se entra en la página durante las primeras 24 h desde que
+   sale la última edición. No sale si el navegador pide menos movimiento. */
+const CONFETI_HORAS = 24;
+function confeti(e, fin) {
+  const ahora = Date.now();
+  if (ahora < fin || ahora > fin + CONFETI_HORAS * 3600000) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"), x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+  document.body.append(c);
+  const W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+  const COL = ["#2f4884", "#fbc926", "#b3202a", "#3a6699", "#e9806b", "#3f9a83", "#c8a8d8", "#8a5a2b", "#f6eee1"];
+  const n = W < 600 ? 110 : 190;
+  const P = Array.from({ length: n }, (_, i) => {
+    const izq = i % 2 === 0;
+    return {
+      x: izq ? -10 : W + 10, y: H * (0.55 + Math.random() * 0.3),
+      vx: (izq ? 1 : -1) * (4 + Math.random() * 7) * (W / 1200 + 0.4), vy: -(9 + Math.random() * 9) * (H / 900 + 0.3),
+      w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, a: Math.random() * 6.3, va: (Math.random() - 0.5) * 0.3,
+      g: Math.random() * 6.3, col: COL[i % COL.length], tira: Math.random() < 0.25, d: Math.random() * 400
+    };
+  });
+  const t0 = performance.now(), DUR = 4200;
+  const paso = t => {
+    const pas = t - t0; x.clearRect(0, 0, W, H);
+    x.globalAlpha = pas > DUR - 900 ? Math.max(0, (DUR - pas) / 900) : 1;
+    for (const p of P) {
+      if (pas < p.d) continue;
+      p.vy += 0.32; p.vx *= 0.985; p.vy = Math.min(p.vy, 4.5); p.x += p.vx + Math.sin(p.g += 0.08) * 0.8; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, Math.cos(p.g * 1.5));
+      x.fillStyle = p.col;
+      if (p.tira) x.fillRect(-p.w, -1.5, p.w * 2, 3); else x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      x.restore();
+    }
+    if (pas < DUR) requestAnimationFrame(paso); else c.remove();
+  };
+  requestAnimationFrame(paso);
+}
+
+/* Cuenta atrás: va a la edición más reciente que tenga fecha de salida ("sale").
+   Antes de la hora cuenta días, horas, minutos y segundos; después anuncia que ya está. */
+{
+  const e = EDICIONES.filter(x => x.sale).sort((a, b) => Date.parse(b.sale) - Date.parse(a.sale))[0];
+  if (e) {
+    const fin = Date.parse(e.sale), caja = $("#cuenta"), txt = $("#presenta-texto"), btn = $("#presenta-btn"), ya = $("#ya");
+    const nombre = ORDINAL[e.numero] ? `la ${ORDINAL[e.numero]} edición` : `la edición ${e.numero}`;
+    const abierta = () => {
+      caja.hidden = true; txt.hidden = true; ya.hidden = false;
+      ya.textContent = `¡Ya está disponible ${nombre} de la revista!`;
+      btn.textContent = `Leer la Edición ${e.numero}`; btn.href = "#ediciones";
+      confeti(e, fin);
+    };
+    if (Date.now() >= fin) abierta();
+    else {
+      $("#cuenta-titulo").innerHTML = `${nombre[0].toUpperCase() + nombre.slice(1)} sale el<br>${fechaLarga(e.sale)}`;
+      caja.hidden = false; txt.hidden = true; btn.textContent = "Ver qué trae";
+      const dos = n => String(n).padStart(2, "0");
+      let ultimoMin = -1;
+      const tic = () => {
+        const q = Math.max(0, fin - Date.now()), t = Math.floor(q / 1000);
+        const v = { d: Math.floor(t / 86400), h: dos(Math.floor(t / 3600) % 24), m: dos(Math.floor(t / 60) % 60), s: dos(t % 60) };
+        caja.querySelectorAll("b").forEach(b => b.textContent = v[b.dataset.u]);
+        if (Math.floor(t / 60) !== ultimoMin) { ultimoMin = Math.floor(t / 60); $("#cuenta-texto").textContent = `Quedan ${v.d} días, ${+v.h} horas y ${+v.m} minutos.`; }
+        if (q > 0) return;
+        clearInterval(reloj); abierta(); pintaEdiciones();
+      };
+      const reloj = setInterval(tic, 1000); tic();
+    }
+  }
+}
+const verEd = si => { bEd.setAttribute("aria-expanded", si); subEd.hidden = !si; };
+const verMenu = si => { bMenu.setAttribute("aria-expanded", si); menu.classList.toggle("abierto", si); if (!si) verEd(false); };
+const ancho = matchMedia("(min-width: 801px)");
+let salida;
+grupo.onpointerenter = e => { if (e.pointerType === "mouse" && ancho.matches) { clearTimeout(salida); verEd(true); } };
+grupo.onpointerleave = e => { if (e.pointerType === "mouse" && ancho.matches) salida = setTimeout(() => verEd(false), 250); };
+bEd.onclick = e => { if (e.pointerType === "mouse" && ancho.matches) { verEd(true); $("#ediciones").scrollIntoView(); } else verEd(subEd.hidden); };
+bMenu.onclick = () => { $("#ajustes").open = false; verMenu(!menu.classList.contains("abierto")); };
+menu.addEventListener("click", e => { if (e.target.closest("a")) verMenu(false); });
+grupo.addEventListener("focusout", e => { if (ancho.matches && e.relatedTarget && !grupo.contains(e.relatedTarget)) verEd(false); });
+addEventListener("click", e => { if (!e.target.closest("nav")) verMenu(false); });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!subEd.hidden) { const dentro = grupo.contains(document.activeElement); verEd(false); if (dentro) bEd.focus(); }
+  else if (menu.classList.contains("abierto")) { verMenu(false); bMenu.focus(); }
+});
+$("#ajustes").ontoggle = () => { if ($("#ajustes").open) verMenu(false); };
+
+$("#equipo").innerHTML = EQUIPO.map(x => `<li>${x.foto ? `<img src="${x.foto}" alt="" width="376" height="436" loading="lazy">` : ""}${x.nombre}</li>`).join("");
+
+/* Dato del día de Upi */
+{
+  let cola = [];
+  try { cola = JSON.parse(localStorage.getItem("datos") || "[]").filter(i => i < DATOS.length); } catch {}
+  if (!cola.length) cola = DATOS.map((_, i) => i).sort(() => Math.random() - .5);
+  const hoy = cola.shift();
+  if (!cola.length) cola = DATOS.map((_, i) => i).filter(i => i !== hoy).sort(() => Math.random() - .5);
+  try { localStorage.setItem("datos", JSON.stringify(cola)); } catch {}
+  $("#dato").textContent = DATOS[hoy];
+}
+
+/* Portada y vale */
+const turno = { upi: 0, moka: 0 };
+$$(".actor button").forEach(b => b.onclick = () => {
+  const q = b.dataset.quien, a = b.parentElement;
+  a.querySelector(".bocadillo").textContent = FRASES[q][turno[q]++ % FRASES[q].length];
+  a.classList.remove("salta"); void a.offsetWidth; a.classList.add("salta");
+});
+let plan = 0;
+$("#canjear").onclick = e => { $("#plan").textContent = PLANES[plan++ % PLANES.length]; e.target.textContent = "Dame otro plan"; const v = $(".vale"); v.classList.remove("usado"); void v.offsetWidth; v.classList.add("usado"); };
+
+/* Test */
+const hoja = $("#hoja");
+let n = 0, resp = [];
+const enfoca = () => { const h = hoja.querySelector("h3"); h.focus({ preventScroll: true }); h.scrollIntoView({ block: "nearest" }); };
+const pregunta = foco => {
+  const p = PREGUNTAS[n], T = PREGUNTAS.length;
+  hoja.innerHTML = `<div class="avance"><span id="cuenta">Pregunta ${n + 1} de ${T}</span><progress max="${T}" value="${n + 1}" aria-labelledby="cuenta"></progress></div>
+    <fieldset><legend><h3 tabindex="-1">${p.texto}</h3></legend>
+    <div class="cuerda">${p.opciones.map((o, i) => `<div class="percha"><label class="nota papel"><input type="radio" name="r" value="${i}" ${resp[n] === i ? "checked" : ""}><span>${o[0]}</span></label></div>`).join("")}</div></fieldset>
+    <div class="replica" role="status"></div>
+    <p class="fallo" role="alert"></p>
+    <div class="mandos"><button type="button" class="btn claro" id="atras" ${n ? "" : "disabled"}>Anterior</button><button class="btn">${n + 1 < T ? "Siguiente" : "Ver mi resultado"}</button></div>`;
+  $("#atras").onclick = () => { n--; pregunta(true); };
+  const replica = () => {
+    if (resp[n] == null) return;
+    const [, , quien, frase] = p.opciones[resp[n]];
+    $(".replica").innerHTML = `<img src="img/${quien === "Moka" ? "moka-mesa" : "upi-atenta"}.webp" alt=""><p><strong>${quien}:</strong> ${frase}</p>`;
+  };
+  replica();
+  hoja.querySelectorAll("input").forEach(i => i.onchange = () => { resp[n] = +i.value; $(".fallo").textContent = ""; replica(); });
+  if (foco) enfoca();
+};
+const resultado = () => {
+  const suma = { cafeina: [0, 0], ilusion: [0, 0], calle: [0, 0] };
+  let total = 0;
+  PREGUNTAS.forEach((p, i) => { const v = p.opciones[resp[i]][1]; total += v; suma[p.rasgo][0] += p.rasgo === "ilusion" ? 3 - v : v; suma[p.rasgo][1] += 3; });
+  const r = RESULTADOS.find(x => total <= x.hasta), moka = Math.round(total / (PREGUNTAS.length * 3) * 100);
+  const pct = k => Math.round(suma[k][0] / suma[k][1] * 100);
+  hoja.innerHTML = `<div class="acta"><img src="img/${r.img}.webp" alt=""><div>
+      <p class="mano">Tu calificación definitiva</p><h3 tabindex="-1">${r.nombre}</h3>
+      <p><strong>${100 - moka} % Upi y ${moka} % Moka.</strong> ${r.texto}</p>
+      <ul class="rasgos">${Object.keys(RASGOS).map(k => `<li><span>${RASGOS[k]}</span><span class="barra" aria-hidden="true"><i style="width:${pct(k)}%"></i></span><strong>${pct(k)} %</strong></li>`).join("")}</ul>
+      <p class="consejo">${r.consejo}</p>
+      <div class="mandos"><button type="button" class="btn" id="copiar">Copiar mi resultado</button><button type="button" class="btn claro" id="repetir">Repetir el test</button></div>
+      <p class="aviso" id="copiado" role="status"></p></div></div>`;
+  $("#repetir").onclick = () => { n = 0; resp = []; pregunta(true); };
+  $("#copiar").onclick = async () => {
+    const t = `En el test de La Extraordinaria me ha salido «${r.nombre}»: ${100 - moka} % Upi y ${moka} % Moka. ¿Y a ti?`;
+    try { await navigator.clipboard.writeText(t); $("#copiado").textContent = "Copiado. Pégalo en el grupo de clase."; }
+    catch { $("#copiado").textContent = "No se ha podido copiar solo. Selecciona este texto: " + t; }
+  };
+  enfoca();
+};
+hoja.onsubmit = e => {
+  e.preventDefault();
+  if (!hoja.querySelector("[name=r]")) return;
+  if (resp[n] == null) { $(".fallo").textContent = "Elige una respuesta para continuar."; hoja.querySelector("input").focus(); return; }
+  if (++n < PREGUNTAS.length) pregunta(true); else resultado();
+};
+pregunta();
+
+/* Café que se vacía y sección actual en el menú */
+const secciones = [...$$("#menu > li > a"), bEd].map(a => [a, a === bEd ? $("#ediciones") : $(a.hash)]).sort((a, b) => a[1].compareDocumentPosition(b[1]) & 4 ? -1 : 1);
+const alBajar = () => {
+  const t = Math.min(1, scrollY / Math.max(1, raiz.scrollHeight - innerHeight));
+  $("#cafe").setAttribute("y", 18 + t * 50);
+  $("#taza").classList.toggle("fin", t > .985);
+  const aqui = secciones.filter(([, s]) => s.getBoundingClientRect().top < innerHeight * .4).pop();
+  secciones.forEach(s => s === aqui ? s[0].setAttribute("aria-current", "true") : s[0].removeAttribute("aria-current"));
+};
+addEventListener("scroll", alBajar, { passive: true }); addEventListener("resize", alBajar); alBajar();
+$("#taza").onclick = () => { scrollTo({ top: 0 }); $("#contenido").focus({ preventScroll: true }); };
+}
+</script>
+</body>
+</html>
